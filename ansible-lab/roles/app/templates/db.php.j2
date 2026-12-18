@@ -1,0 +1,7 @@
+<?php
+// генерируется ролью app из vault (гл. 6); в git не живёт (мудрость №6)
+return [
+    'dsn'  => 'mysql:host={{ vip_db }};dbname={{ vault_vitrina_db }};charset=utf8mb4',
+    'user' => 'vitrina',
+    'pass' => '{{ vault_vitrina_pass }}',
+];

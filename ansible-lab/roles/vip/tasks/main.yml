@@ -1,5 +1,20 @@
 ---
-# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
-- name: Заготовка роли vip
-  ansible.builtin.debug:
-    msg: "Роль vip — заготовка, наполнение в своей главе"
+# Роль vip — боевая для db-пары (гл. 6); lb-пара — гл. 7.
+# Роль не знает, кому принадлежит адрес: VIP объявлен в group_vars/all.yml (п. 15).
+- name: Пакет keepalived
+  ansible.builtin.apt:
+    name: keepalived
+    state: present
+
+- name: Конфиг пары — шаблон, с проверкой перед применением
+  ansible.builtin.template:
+    src: keepalived.conf.j2
+    dest: /etc/keepalived/keepalived.conf
+    validate: keepalived --config-test -f %s
+  notify: Перезагрузить keepalived
+
+- name: Служба keepalived работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: keepalived
+    state: started
+    enabled: true

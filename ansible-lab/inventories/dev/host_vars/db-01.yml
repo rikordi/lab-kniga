@@ -1,4 +1,10 @@
 ---
 # db-01 — активная база (гл. 6)
 db_role: active
+db_server_id: 31
+db_bind_addr: 10.10.20.31
+vip_priority: 150
+vip_iface: eth1          # имя интерфейса — по учению №2; в вашей лабе может быть ens192
+vip_src: 10.10.20.31
+vip_peer: 10.10.20.32
 nfs_export_state: primary

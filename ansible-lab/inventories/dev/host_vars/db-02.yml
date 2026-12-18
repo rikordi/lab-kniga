@@ -1,4 +1,10 @@
 ---
 # db-02 — реплика (гл. 6)
 db_role: replica
+db_server_id: 32
+db_bind_addr: 10.10.20.32
+vip_priority: 100
+vip_iface: eth1
+vip_src: 10.10.20.32
+vip_peer: 10.10.20.31
 nfs_export_state: secondary

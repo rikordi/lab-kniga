@@ -1,5 +1,81 @@
 ---
-# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
-- name: Заготовка роли mariadb
-  ansible.builtin.debug:
-    msg: "Роль mariadb — заготовка, наполнение в своей главе"
+# Роль mariadb — боевая (гл. 6): репликация по декларации.
+# Актив — единственный источник записи; схема и учётки живут только на активной.
+- name: Пакеты MariaDB и драйвер
+  ansible.builtin.apt:
+    name:
+      - mariadb-server
+      - mariadb-client
+      - python3-pymysql
+    state: present
+
+- name: Конфиг сервера — шаблон
+  ansible.builtin.template:
+    src: vitrina.cnf.j2
+    dest: /etc/mysql/mariadb.conf.d/60-vitrina.cnf
+  notify: Перезагрузить MariaDB
+
+- name: Служба MariaDB работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: mariadb
+    state: started
+    enabled: true
+
+- name: Мастер пары — из инвентаря, не из головы
+  ansible.builtin.set_fact:
+    db_master_host: >-
+      {{ groups['db']
+         | map('extract', hostvars)
+         | selectattr('db_role', 'equalto', 'active')
+         | map(attribute='inventory_hostname') | first }}
+
+- name: База витрины — только на активной
+  community.mysql.db:
+    name: "{{ vault_vitrina_db }}"
+    state: present
+    login_unix_socket: /run/mysqld/mysqld.sock
+  when: db_role == 'active'
+
+- name: Учётка реплики — только для репликации, без базы
+  community.mysql.user:
+    name: repl
+    host: "10.10.20.%"
+    password: "{{ vault_repl_pass }}"
+    priv: "*.*:REPLICATION SLAVE"
+    login_unix_socket: /run/mysqld/mysqld.sock
+  when: db_role == 'active'
+
+- name: Учётка приложения — наименьшие права
+  community.mysql.user:
+    name: vitrina
+    host: "10.10.20.%"
+    password: "{{ vault_vitrina_pass }}"
+    priv: "{{ vault_vitrina_db }}.*:SELECT,INSERT"
+    login_unix_socket: /run/mysqld/mysqld.sock
+  when: db_role == 'active'
+
+- name: Подписка реплики на мастера
+  community.mysql.replication:
+    mode: changeprimary
+    master_host: "{{ hostvars[db_master_host]['ansible_host'] }}"
+    master_user: repl
+    master_password: "{{ vault_repl_pass }}"
+    master_use_gtid: current_pos
+    login_unix_socket: /run/mysqld/mysqld.sock
+  when: db_role == 'replica'
+
+- name: Репликация запущена
+  community.mysql.replication:
+    mode: startreplica
+    login_unix_socket: /run/mysqld/mysqld.sock
+  when: db_role == 'replica'
+
+- name: Дождаться синхронизации реплики
+  community.mysql.query:
+    query: SHOW REPLICA STATUS
+    login_unix_socket: /run/mysqld/mysqld.sock
+  register: replica_status
+  until: replica_status.query_result[0][0]['Seconds_Behind_Master'] == 0
+  retries: 30
+  delay: 2
+  when: db_role == 'replica'

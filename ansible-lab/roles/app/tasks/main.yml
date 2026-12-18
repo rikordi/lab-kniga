@@ -4,6 +4,7 @@
     name:
       - php-fpm
       - php-json
+      - php-mysql        # глава 6: витрина пишет в базу
     state: present
 
 - name: Пул vitrina — шаблон
@@ -19,6 +20,23 @@
     owner: www-data
     group: www-data
     mode: "0750"
+
+- name: Каталог конфигурации приложения
+  ansible.builtin.file:
+    path: /etc/vitrina
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Секрет подключения — вне git (мудрость №6)
+  ansible.builtin.template:
+    src: db.php.j2
+    dest: /etc/vitrina/db.php
+    owner: root
+    group: www-data
+    mode: "0640"
+  notify: Перезагрузить php-fpm
 
 - name: Корень витрины — конвейеру кода (интерлюдия 5¾)
   ansible.builtin.file:

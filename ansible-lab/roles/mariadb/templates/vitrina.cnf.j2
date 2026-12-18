@@ -1,0 +1,10 @@
+[mysqld]
+bind-address      = 0.0.0.0        # двери держит фаервол: VIP живёт то тут, то там (гл. 6)
+server-id         = {{ db_server_id }}
+log_bin           = /var/log/mysql/mariadb-bin
+binlog_format     = ROW
+log_slave_updates = ON             # реплика ведёт свой binlog — свойство для promote
+skip-name-resolve = ON
+
+read_only         = {{ 1 if db_role == 'replica' else 0 }}
+super_read_only   = {{ 1 if db_role == 'replica' else 0 }}

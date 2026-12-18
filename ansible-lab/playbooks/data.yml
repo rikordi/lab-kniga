@@ -1,9 +1,12 @@
 ---
-# Заготовка под главу 6 (база и кэш)
-- name: db-пара — MariaDB, Redis, NFS
+# data.yml — точка сборки гл. 6: база, репликация и VIP db-пары
+# redis (гл. 8) и nfs (гл. 8/11) — заготовки: роли в списке, ждут своих глав
+- name: db-пара — MariaDB и VIP (гл. 6)
   hosts: db
   become: true
   roles:
-    - mariadb
-    - redis
-    - nfs
+    - role: common      # механизмы: учётки, ssh, фаервол с новыми декларациями
+    - role: mariadb
+    - role: vip
+    - role: redis       # заготовка — глава 8
+    - role: nfs         # заготовка — глава 8/11
