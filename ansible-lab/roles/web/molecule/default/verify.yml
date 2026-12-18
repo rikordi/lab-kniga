@@ -1,0 +1,19 @@
+---
+# molecule: проверки следа роли
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Конфиг витрины
+      ansible.builtin.stat:
+        path: "/etc/nginx/sites-available/vitrina.conf"
+      register: s_1
+
+    - name: "Конфиг витрины — на месте"
+      ansible.builtin.assert:
+        that: "s_1.stat.exists"
+        success_msg: "роль web: конфиг витрины — ок"
+        fail_msg: "роль web: нет /etc/nginx/sites-available/vitrina.conf"
+
+# molecule: наполняется в главе роли — «роль без теста — гипотеза».

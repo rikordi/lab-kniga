@@ -1,0 +1,30 @@
+---
+# molecule: проверки следа роли
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Файл пула php-fpm
+      ansible.builtin.stat:
+        path: "/etc/php/8.4/fpm/pool.d/vitrina.conf"
+      register: s_1
+
+    - name: "Файл пула php-fpm — на месте"
+      ansible.builtin.assert:
+        that: "s_1.stat.exists"
+        success_msg: "роль app: файл пула php-fpm — ок"
+        fail_msg: "роль app: нет /etc/php/8.4/fpm/pool.d/vitrina.conf"
+
+    - name: Секрет db.php
+      ansible.builtin.stat:
+        path: "/etc/vitrina/db.php"
+      register: s_2
+
+    - name: "Секрет db.php — на месте"
+      ansible.builtin.assert:
+        that: "s_2.stat.exists"
+        success_msg: "роль app: секрет db.php — ок"
+        fail_msg: "роль app: нет /etc/vitrina/db.php"
+
+# molecule: наполняется в главе роли — «роль без теста — гипотеза».

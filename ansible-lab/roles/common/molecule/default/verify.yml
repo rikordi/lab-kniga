@@ -1,0 +1,41 @@
+---
+# molecule: проверки следа роли
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Конфиг nftables
+      ansible.builtin.stat:
+        path: "/etc/nftables.conf"
+      register: s_1
+
+    - name: "Конфиг nftables — на месте"
+      ansible.builtin.assert:
+        that: "s_1.stat.exists"
+        success_msg: "роль common: конфиг nftables — ок"
+        fail_msg: "роль common: нет /etc/nftables.conf"
+
+    - name: Sudoers для rikordi
+      ansible.builtin.stat:
+        path: "/etc/sudoers.d/50-rikordi"
+      register: s_2
+
+    - name: "Sudoers для rikordi — на месте"
+      ansible.builtin.assert:
+        that: "s_2.stat.exists"
+        success_msg: "роль common: sudoers для rikordi — ок"
+        fail_msg: "роль common: нет /etc/sudoers.d/50-rikordi"
+
+    - name: Sudoers для deploy
+      ansible.builtin.stat:
+        path: "/etc/sudoers.d/50-deploy"
+      register: s_3
+
+    - name: "Sudoers для deploy — на месте"
+      ansible.builtin.assert:
+        that: "s_3.stat.exists"
+        success_msg: "роль common: sudoers для deploy — ок"
+        fail_msg: "роль common: нет /etc/sudoers.d/50-deploy"
+
+# molecule: наполняется в главе роли — «роль без теста — гипотеза».

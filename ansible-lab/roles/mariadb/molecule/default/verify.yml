@@ -1,0 +1,19 @@
+---
+# molecule: проверки следа роли
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Конфиг vitrina.cnf
+      ansible.builtin.stat:
+        path: "/etc/mysql/mariadb.conf.d/60-vitrina.cnf"
+      register: s_1
+
+    - name: "Конфиг vitrina.cnf — на месте"
+      ansible.builtin.assert:
+        that: "s_1.stat.exists"
+        success_msg: "роль mariadb: конфиг vitrina.cnf — ок"
+        fail_msg: "роль mariadb: нет /etc/mysql/mariadb.conf.d/60-vitrina.cnf"
+
+# molecule: наполняется в главе роли — «роль без теста — гипотеза».

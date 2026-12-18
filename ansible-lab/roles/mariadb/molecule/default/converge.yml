@@ -1,0 +1,16 @@
+---
+# molecule: применяем роль на чистую машину (гл. 3 расскажет о test-driven подходе)
+- name: Converge
+  hosts: all
+  become: true
+  gather_facts: true
+  vars:
+    # molecule: значения для прогона; реальные — в инвентаре и vault
+    db_role: "active"
+    db_server_id: 31
+    db_bind_addr: "10.10.20.31"
+    vault_repl_pass: "mol-pass"
+    vault_vitrina_db: "vitrina"
+    vault_vitrina_pass: "mol-pass"
+  roles:
+    - role: mariadb

@@ -1,0 +1,13 @@
+---
+galaxy_info:
+  role_name: mariadb
+  author: Rikordi
+  description: "MariaDB-пара: репликация GTID, read_only, учётки по наименьшим правам"
+  license: MIT
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+dependencies: []

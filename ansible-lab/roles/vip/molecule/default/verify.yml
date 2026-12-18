@@ -1,0 +1,19 @@
+---
+# molecule: проверки следа роли
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Конфиг keepalived
+      ansible.builtin.stat:
+        path: "/etc/keepalived/keepalived.conf"
+      register: s_1
+
+    - name: "Конфиг keepalived — на месте"
+      ansible.builtin.assert:
+        that: "s_1.stat.exists"
+        success_msg: "роль vip: конфиг keepalived — ок"
+        fail_msg: "роль vip: нет /etc/keepalived/keepalived.conf"
+
+# molecule: наполняется в главе роли — «роль без теста — гипотеза».

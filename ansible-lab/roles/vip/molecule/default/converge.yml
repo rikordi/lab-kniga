@@ -1,0 +1,16 @@
+---
+# molecule: применяем роль на чистую машину (гл. 3 расскажет о test-driven подходе)
+- name: Converge
+  hosts: all
+  become: true
+  gather_facts: true
+  vars:
+    # molecule: значения для прогона; реальные — в инвентаре и vault
+    db_role: "active"
+    vip_db: "10.10.20.20"
+    vip_iface: "eth0"
+    vip_src: "10.10.20.31"
+    vip_peer: "10.10.20.32"
+    vip_priority: 150
+  roles:
+    - role: vip

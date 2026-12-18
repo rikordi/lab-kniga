@@ -1,0 +1,13 @@
+---
+galaxy_info:
+  role_name: common
+  author: Rikordi
+  description: "сквозной фундамент: пакеты, ssh, sudo-учётки по декларации, фаервол nftables"
+  license: MIT
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+dependencies: []

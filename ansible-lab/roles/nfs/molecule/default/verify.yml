@@ -1,0 +1,13 @@
+---
+# molecule: проверки следа роли
+- name: Verify
+  hosts: all
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Смок-тест платформы (содержательные проверки — в своей главе)
+      ansible.builtin.assert:
+        that: "ansible_facts['os_family'] == 'Debian'"
+        success_msg: "роль nfs: платформа Debian — ок; проверка роли появится в её главе"
+
+# molecule: наполняется в главе роли — «роль без теста — гипотеза».

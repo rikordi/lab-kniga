@@ -1,0 +1,13 @@
+---
+galaxy_info:
+  role_name: nfs
+  author: Rikordi
+  description: "NFS-шара для состояния витрины; хвосты nfs UID/GID — гл. 11"
+  license: MIT
+  min_ansible_version: "2.16"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+dependencies: []
