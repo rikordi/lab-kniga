@@ -1,0 +1,7 @@
+---
+# Декларация портов по карте портов (гл. 4): вход через VIP, VRRP, stats
+lb_fw_ports:
+  - { port: 80,    proto: tcp, from: "0.0.0.0/0" }      # вход витрины (гл. 7)
+  - { port: 443,   proto: tcp, from: "0.0.0.0/0" }      # вход витрины (гл. 7)
+  - { port: 8404,  proto: tcp, from: "10.10.20.1" }     # stats HAProxy — с ноутбука (гл. 7)
+  - { port: 112,   proto: udp, from: "10.10.20.41" }    # VRRP keepalived, lb ↔ lb (гл. 7)

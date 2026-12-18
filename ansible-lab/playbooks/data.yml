@@ -1,2 +1,9 @@
 ---
-# Плейбук-сцена на роль (глава 3). Наполнение — по главам книги.
+# Заготовка под главу 6 (база и кэш)
+- name: db-пара — MariaDB, Redis, NFS
+  hosts: db
+  become: true
+  roles:
+    - mariadb
+    - redis
+    - nfs

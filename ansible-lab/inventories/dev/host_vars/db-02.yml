@@ -1,0 +1,4 @@
+---
+# db-02 — реплика (гл. 6)
+db_role: replica
+nfs_export_state: secondary

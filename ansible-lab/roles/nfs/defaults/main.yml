@@ -1,0 +1,7 @@
+---
+# Декларация по карте портов (гл. 4): шара через VIP db-пары (устав п. 10)
+nfs_fw_ports:
+  - { port: 2049, proto: tcp, from: "10.10.20.21" }     # web-01 — через VIP .20
+  - { port: 2049, proto: tcp, from: "10.10.20.22" }     # web-02 — через VIP .20
+  - { port: 873,  proto: tcp, from: "10.10.20.31" }     # lsyncd/rsync внутри db-пары
+  - { port: 873,  proto: tcp, from: "10.10.20.32" }

@@ -1,0 +1,19 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /var/www/vitrina;
+    index index.php;
+
+    location ~ \.php$ {
+        include fastcgi.conf;
+        fastcgi_pass unix:/run/php/php-fpm-vitrina.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    location = /healthz {
+        include fastcgi.conf;
+        fastcgi_pass unix:/run/php/php-fpm-vitrina.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root/healthz.php;
+    }
+}

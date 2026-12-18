@@ -1,0 +1,5 @@
+---
+# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
+- name: Заготовка роли wordpress
+  ansible.builtin.debug:
+    msg: "Роль wordpress — заготовка, наполнение в своей главе"

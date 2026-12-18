@@ -1,5 +1,7 @@
 ---
-- import_playbook: edge.yml    # lb-пара
-- import_playbook: web.yml     # web-пара
-- import_playbook: data.yml    # db-пара и mon
-- import_playbook: gate.yml    # common и сквозные роли на всех
+- name: Кухня — DNS и PKI на mon
+  import_playbook: edge.yml
+- name: Витрина — web-пара
+  import_playbook: web.yml
+- name: База и кэш — db-пара
+  import_playbook: data.yml

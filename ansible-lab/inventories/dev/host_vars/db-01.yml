@@ -1,0 +1,4 @@
+---
+# db-01 — активная база (гл. 6)
+db_role: active
+nfs_export_state: primary

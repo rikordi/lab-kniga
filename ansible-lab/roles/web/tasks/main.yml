@@ -1,0 +1,34 @@
+---
+- name: Пакеты nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Порт-декларация для common
+  ansible.builtin.set_fact:
+    fw_role_ports: "{{ fw_role_ports | default([]) + web_fw_ports }}"
+
+- name: Сайт витрины — шаблон
+  ansible.builtin.template:
+    src: vitrina.conf.j2
+    dest: /etc/nginx/sites-available/vitrina.conf
+  notify: Перезагрузить nginx
+
+- name: Сайт витрины — активен
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/vitrina.conf
+    dest: /etc/nginx/sites-enabled/vitrina.conf
+    state: link
+  notify: Перезагрузить nginx
+
+- name: Сайт по умолчанию — долой
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Перезагрузить nginx
+
+- name: nginx работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: nginx
+    state: started
+    enabled: true

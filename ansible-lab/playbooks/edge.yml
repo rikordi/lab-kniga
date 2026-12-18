@@ -1,2 +1,9 @@
 ---
-# Плейбук-сцена на роль (глава 3). Наполнение — по главам книги.
+# Заготовка под главы 9 (мониторинг) и 3 (dns на mon)
+- name: mon — dns, pki, zabbix
+  hosts: mon
+  become: true
+  roles:
+    - dns
+    - pki
+    - zabbix

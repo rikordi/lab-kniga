@@ -1,0 +1,49 @@
+---
+- name: Пакеты базы (nftables, sudo)
+  ansible.builtin.apt:
+    name:
+      - nftables
+      - sudo
+    state: present
+
+- name: Пользователи — декларативный список (устав п. 14)
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    comment: "{{ item.comment | default('') }}"
+    shell: /bin/bash
+    state: present
+  loop: "{{ lab_users }}"
+
+- name: Sudo-фрагменты — с проверкой перед применением
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/50-{{ item.name }}"
+    content: "{{ item.name }} ALL=(ALL) NOPASSWD: ALL\n"
+    owner: root
+    mode: "0440"
+    validate: "visudo -c -f %s"
+  loop: "{{ lab_users }}"
+  when: item.sudo | default(false)
+
+- name: ssh-гигиена — root без пароля (Р-1)
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^PermitRootLogin'
+    line: 'PermitRootLogin prohibit-password'
+  notify: Перезагрузить sshd
+
+- name: Собрать порт-декларации сервисных ролей
+  ansible.builtin.set_fact:
+    fw_all_ports: "{{ fw_base + (hostvars[inventory_hostname].fw_role_ports | default([], true)) }}"
+
+- name: Рендер правил nftables — итог из базового профиля и деклараций
+  ansible.builtin.template:
+    src: nftables.conf.j2
+    dest: /etc/nftables.conf
+    validate: "nft -c -f %s"
+  notify: Перезагрузить nftables
+
+- name: Сервис nftables работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: nftables
+    state: started
+    enabled: true

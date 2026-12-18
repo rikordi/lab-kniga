@@ -1,7 +1,4 @@
 ---
-# Коллекции Ansible Galaxy — пины на поддерживаемые линейки (устав п. 6).
-# Установка на mon: ansible-galaxy collection install -r requirements.yml
-# Пины сверить с каталогом при первом запуске — коллекции обновляются чаще ядра.
 collections:
   - name: ansible.posix
     version: ">=1.6.0,<2.0.0"

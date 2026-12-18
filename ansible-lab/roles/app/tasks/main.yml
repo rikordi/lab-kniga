@@ -1,0 +1,34 @@
+---
+- name: Пакеты php и расширения
+  ansible.builtin.apt:
+    name:
+      - php-fpm
+      - php-json
+    state: present
+
+- name: Пул vitrina — шаблон
+  ansible.builtin.template:
+    src: php-fpm-vitrina.conf.j2
+    dest: /etc/php/8.4/fpm/pool.d/vitrina.conf
+  notify: Перезагрузить php-fpm
+
+- name: Каталог состояния приложения
+  ansible.builtin.file:
+    path: "{{ app_state_dir }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0750"
+
+- name: Код витрины из репозитория (устав п. 10)
+  ansible.builtin.git:
+    repo: "{{ app_git_repo }}"
+    dest: /var/www/vitrina
+    version: "{{ app_git_version }}"
+  notify: Перезагрузить php-fpm
+
+- name: php-fpm работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: php8.4-fpm
+    state: started
+    enabled: true

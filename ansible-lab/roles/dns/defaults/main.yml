@@ -1,0 +1,5 @@
+---
+# Декларация по карте портов (гл. 4): dnsmasq на mon, зона lab.home
+dns_fw_ports:
+  - { port: 53, proto: udp, from: "10.10.20.0/24" }     # весь контур кухни
+  - { port: 53, proto: tcp, from: "10.10.20.0/24" }

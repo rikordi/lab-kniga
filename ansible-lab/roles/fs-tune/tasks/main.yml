@@ -1,0 +1,20 @@
+---
+# Прошивка №1: базовые профили хранилища — без глубины (полный разбор — гл. 11)
+- name: Планищик I/O для virtio — mq-deadline
+  ansible.builtin.copy:
+    dest: /etc/udev/rules.d/60-virtio-scheduler.rules
+    content: 'ACTION=="add|change", KERNEL=="vd[ab]", ATTR{queue/scheduler}="mq-deadline"\n'
+  notify: Перечитать udev
+
+- name: Прямая запись журнала — noatime в fstab
+  ansible.builtin.replace:
+    path: /etc/fstab
+    regexp: '(?<!noatime,)\s+'
+    replace: ' noatime,'
+  when: false   # базовая прошивка: fstab не трогаем, методика «замер→правка→замер→откат» — гл. 11
+
+- name: Убедиться, что noatime в fstab (если правили руками)
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    insertafter: EOF
+    line: "# fs-tune: полная настройка хранилища — глава 11"

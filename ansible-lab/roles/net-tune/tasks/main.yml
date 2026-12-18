@@ -1,0 +1,18 @@
+---
+# Прошивка №1: базовые сетевые профили — без глубины (полный разбор — гл. 10)
+- name: somaxconn — очередь подключений
+  ansible.posix.sysctl:
+    name: net.core.somaxconn
+    value: "1024"
+    sysctl_set: true
+    reload: true
+
+- name: Базовые буферы TCP
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    sysctl_set: true
+    reload: true
+  loop:
+    - { name: net.core.rmem_max, value: "16777216" }
+    - { name: net.core.wmem_max, value: "16777216" }
