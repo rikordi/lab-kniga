@@ -1,14 +1,14 @@
 # Карта архива — 19.12
 
-> Пара истины: **master_kontekst v31 ↔ kniga_struktura v15**. Прежние пары v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v32 ↔ kniga_struktura v16**. Прежние пары v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
 | kniga/ | пролог (`prolog.md`, v2.2), toc, главы 0–8, интерлюдия 5¾, 9, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v31, struktura v15 | истина |
+| docs/ | master v32, struktura v16, karta-arkhiva, stand_build_plan-v5 | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются |
 | spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md | версия чек-листа снята; справка Ansible — новая |
 | ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые: common, web, app, mariadb, vip, lb, redis, nfs, docker |
-| archive/ | master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v30/v15 сменена 19.12 (сборка v11.11); пара v29/v14 сменена 18.12 (сборка v11); v26/v11 восстановлены по решению Rikordi (история пар); точка отсчёта 17.12 |
+| archive/ | master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v31/v15 сменена 19.12 (сборка v11.12); пара v30/v15 сменена 19.12 (сборка v11.11); пара v29/v14 сменена 18.12 (сборка v11); v26/v11 восстановлены по решению Rikordi (история пар); точка отсчёта 17.12 |
 
 ## Пометки
 
@@ -20,4 +20,5 @@
 - Рефакторинг ролей (Р-2, этап 1, 18.12): скелет meta/README/molecule на всех ролях; прогоны — этап 2.
 - Глава 8 утверждена 19.12: сессии — Redis через VIP, кэш карточек, NFSv4-шара, конвейер v2 (`rsync -x`); пролог v2.2 — «сессии — Redis» (пересмотр первоначального плана, слово Rikordi 19.12).
 - Истина: v30 → v31 (19.12) — опечатка «Rikordiа» исправлена, версионирование продолжено по уставу п. 2.
+- Режим docs (слово Rikordi 19.12, 01:19): karta-arkhiva и план стенда живут в `docs/` и версионируются; просмотр и обновление — на каждой сборке. Истина: v31/v15 → v32/v16 (статусы глав 5–8 в структуре, диспетчер мастера, конспект — `stand_build_plan-v5.md`).
 - Что ожидает глав: глава 9 — ядро мониторинга (Zabbix); далее гл. 10–14.
