@@ -6,7 +6,7 @@ collections:
     version: ">=10.0.0,<11.0.0"
   - name: community.mysql
     version: ">=3.10.0,<4.0.0"
-  - name: community.postgresql
+  - name: community.postgresql   # на будущее: Zabbix-бэкенд (решение Rikordi 18.12 — п.3 оставить)
     version: ">=3.5.0,<4.0.0"
   - name: community.crypto
     version: ">=2.22.0,<3.0.0"

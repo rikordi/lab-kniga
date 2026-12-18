@@ -4,5 +4,5 @@
 vip_fw_ports:
   - { port: 112, proto: udp, from: "10.10.20.31" }   # db-пара: VRRP (гл. 6)
   - { port: 112, proto: udp, from: "10.10.20.32" }   # db-пара: VRRP (гл. 6)
-  - { port: 112, proto: udp, from: "10.10.20.41" }   # lb-пара: VRRP (гл. 7)
-  - { port: 112, proto: udp, from: "10.10.20.42" }   # lb-пара: VRRP (гл. 7)
+  - { port: 112, proto: udp, from: "172.30.10.51" }  # lb-пара: VRRP на витрине (гл. 7; карта 4.4)
+  - { port: 112, proto: udp, from: "172.30.10.52" }  # lb-пара: VRRP на витрине (гл. 7; карта 4.4)
