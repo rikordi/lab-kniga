@@ -1,0 +1,29 @@
+# /etc/haproxy/haproxy.cfg — рендер ролью lb (гл. 7)
+global
+    log /dev/log local0
+    maxconn 2000
+
+defaults
+    log global
+    mode http
+    option httplog
+    option forwardfor        # web видит пользователя, а не lb — иначе логи солжут
+    timeout connect 3s       # локальная сеть: коннект дольше 3 с — бекенд болен
+    timeout client 30s
+    timeout server 30s       # витрина отвечает быстрее; дефолтные 60 с прячут лаг
+    retries 2
+
+frontend vitrina
+    bind *:80                # 443 декларирован — замок приедет с сертификатами (гл. 9)
+    default_backend web
+
+backend web
+    balance roundrobin
+{% for h in groups['web'] %}
+    server {{ h }} {{ hostvars[h].vitrina_addr }}:80 check inter 2s fall 2 rise 2
+{% endfor %}
+
+listen stats
+    bind *:8404
+    stats enable
+    stats uri /stats

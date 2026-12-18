@@ -1,13 +1,18 @@
 ---
-# molecule: проверки следа роли
+# molecule verify: след боевой роли lb (гл. 7); поведение пары — учение №7 на стенде
 - name: Verify
   hosts: all
-  become: true
-  gather_facts: true
   tasks:
-    - name: Смок-тест платформы (содержательные проверки — в своей главе)
-      ansible.builtin.assert:
-        that: "ansible_facts['os_family'] == 'Debian'"
-        success_msg: "роль lb: платформа Debian — ок; проверка роли появится в её главе"
+    - name: HAProxy установлен
+      ansible.builtin.command: haproxy -v
+      changed_when: false
 
-# molecule: наполняется в главе роли — «роль без теста — гипотеза».
+    - name: Конфиг на месте и валиден
+      ansible.builtin.command: haproxy -c -f /etc/haproxy/haproxy.cfg
+      changed_when: false
+
+    - name: Служба HAProxy активна
+      ansible.builtin.systemd_service:
+        name: haproxy
+        state: started
+        enabled: true

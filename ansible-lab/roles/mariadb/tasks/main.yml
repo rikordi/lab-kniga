@@ -1,6 +1,10 @@
 ---
 # Роль mariadb — боевая (гл. 6): репликация по декларации.
 # Актив — единственный источник записи; схема и учётки живут только на активной.
+- name: Порт-декларация для common
+  ansible.builtin.set_fact:
+    fw_role_ports: "{{ fw_role_ports | default([]) + mariadb_fw_ports }}"
+
 - name: Пакеты MariaDB и драйвер
   ansible.builtin.apt:
     name:

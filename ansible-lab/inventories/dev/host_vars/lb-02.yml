@@ -1,0 +1,11 @@
+---
+# lb-02 — второй вахтёр (гл. 7)
+vip_instance: VI_LB
+vip_router_id: 50
+vip_priority: 100
+vip_iface: eth0
+vip_src: 172.30.10.52
+vip_peer: 172.30.10.51
+vip_addr: 172.30.10.50
+vip_track: check_haproxy
+vip_track_cmd: /usr/bin/pgrep -x haproxy

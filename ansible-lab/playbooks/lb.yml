@@ -1,0 +1,9 @@
+---
+# lb.yml — вход витрины: пара балансировщиков и VIP (гл. 7)
+- name: Вход витрины — lb-пара, VIP и HAProxy
+  hosts: lb
+  become: true
+  roles:
+    - role: vip         # пара: keepalived + VIP .50 (наследие гл. 6, обобщённое)
+    - role: lb          # исполнение: HAProxy с бекендами из инвентаря
+    - role: common      # последним: рендерит ruleset из деклараций vip и lb

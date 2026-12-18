@@ -1,14 +1,14 @@
-vrrp_script check_mariadb {
-    script "/usr/bin/mariadb-admin ping --silent"
+vrrp_script {{ vip_track }} {
+    script "{{ vip_track_cmd }}"
     interval 2
     fall 2
     rise 2
 }
 
-vrrp_instance VI_DB {
+vrrp_instance {{ vip_instance }} {
     state BACKUP              # оба BACKUP: решает приоритет, а не флажок в конфиге
     interface {{ vip_iface }}
-    virtual_router_id 20      # идентификатор db-пары (мнемоника: .20)
+    virtual_router_id {{ vip_router_id }}
     priority {{ vip_priority }}
     advert_int 1
 
@@ -18,10 +18,10 @@ vrrp_instance VI_DB {
     }
 
     virtual_ipaddress {
-        {{ vip_db }} dev {{ vip_iface }}
+        {{ vip_addr }} dev {{ vip_iface }}
     }
 
     track_script {
-        check_mariadb
+        {{ vip_track }}
     }
 }

@@ -3,7 +3,12 @@
 db_role: replica
 db_server_id: 32
 db_bind_addr: 10.10.20.32
+vip_instance: VI_DB
+vip_router_id: 20
 vip_priority: 100
+vip_addr: 10.10.20.20      # значение прежнее; vip_db в group_vars/all.yml — декларация пары
+vip_track: check_mariadb
+vip_track_cmd: /usr/bin/mariadb-admin ping --silent
 vip_iface: eth1
 vip_src: 10.10.20.32
 vip_peer: 10.10.20.31

@@ -1,6 +1,10 @@
 ---
-# Роль vip — боевая для db-пары (гл. 6); lb-пара — гл. 7.
-# Роль не знает, кому принадлежит адрес: VIP объявлен в group_vars/all.yml (п. 15).
+# Роль vip — «роль пар» (устав п. 15): держит плавающий адрес на любой паре,
+# какой — узнаёт из host_vars (гл. 6: db-пара; гл. 7: lb-пара на витрине).
+- name: Порт-декларация для common
+  ansible.builtin.set_fact:
+    fw_role_ports: "{{ fw_role_ports | default([]) + vip_fw_ports }}"
+
 - name: Пакет keepalived
   ansible.builtin.apt:
     name: keepalived

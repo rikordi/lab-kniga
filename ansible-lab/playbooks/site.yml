@@ -5,5 +5,7 @@
   import_playbook: web.yml
 - name: База и кэш — db-пара
   import_playbook: data.yml
+- name: Вход — lb-пара (гл. 7)
+  import_playbook: lb.yml
 - name: Сквозные прошивки и фаервол — все узлы
   import_playbook: gate.yml
