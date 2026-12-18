@@ -5,6 +5,7 @@
       - php-fpm
       - php-json
       - php-mysql        # глава 6: витрина пишет в базу
+      - php8.4-redis     # глава 8: сессии в Redis и кэш чтения (6.2.0 из репо Debian 13)
     state: present
 
 - name: Пул vitrina — шаблон
@@ -13,7 +14,7 @@
     dest: /etc/php/8.4/fpm/pool.d/vitrina.conf
     owner: root
     group: root
-    mode: "0644"
+    mode: "0640"         # секрет Redis внутри — было 0644 (гл. 5)
   notify: Перезагрузить php-fpm
 
 - name: Каталог состояния приложения
@@ -40,6 +41,28 @@
     group: www-data
     mode: "0640"
   notify: Перезагрузить php-fpm
+
+- name: Секрет Redis — вне git, по образцу db.php
+  ansible.builtin.template:
+    src: redis.php.j2
+    dest: /etc/vitrina/redis.php
+    owner: root
+    group: www-data
+    mode: "0640"
+  notify: Перезагрузить php-fpm
+
+- name: Клиент NFS
+  ansible.builtin.apt:
+    name: nfs-common
+    state: present
+
+- name: Шара состояния — через VIP db-пары (устав п. 10, гл. 8)
+  ansible.posix.mount:
+    src: "{{ vip_db }}:/srv/vitrina"
+    path: /var/www/vitrina/uploads
+    fstype: nfs4
+    opts: _netdev,x-systemd.automount,nofail,soft,timeo=50
+    state: mounted
 
 - name: Корень витрины — конвейеру кода (интерлюдия 5¾)
   ansible.builtin.file:

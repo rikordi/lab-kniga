@@ -1,0 +1,15 @@
+-- lsyncd (гл. 8): однонаправленный догон — актив реплицирует партнёру;
+-- при возврате db-01 после падения — догоняющий rsync в обратную сторону (устав п. 10)
+settings {
+    logfile = "/var/log/lsyncd/lsyncd.log",
+    statusFile = "/var/log/lsyncd-status.log",
+    statusInterval = 10,
+    insist = true,          -- партнёр может быть внизу: терпим и повторяем
+}
+sync {
+    default.rsync,
+    source = "{{ nfs_dir }}/",
+    -- Транспорт — rsync-демон партнёра на 873 (карта 4.4), не ssh
+    target = "rsync://{{ vip_peer }}:873/vitrina",
+    delay = 1,
+}

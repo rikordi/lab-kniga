@@ -1,1 +1,19 @@
 ---
+- name: Перечитать экспорты
+  ansible.builtin.command: exportfs -ra
+  changed_when: true
+
+- name: Перезагрузить nfs-server
+  ansible.builtin.systemd_service:
+    name: nfs-server
+    state: restarted
+
+- name: Перезагрузить rsync
+  ansible.builtin.systemd_service:
+    name: rsync
+    state: restarted
+
+- name: Перезагрузить lsyncd
+  ansible.builtin.systemd_service:
+    name: lsyncd
+    state: restarted

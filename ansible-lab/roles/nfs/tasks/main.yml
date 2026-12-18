@@ -1,5 +1,86 @@
 ---
-# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
-- name: Заготовка роли nfs
-  ansible.builtin.debug:
-    msg: "Роль nfs — заготовка, наполнение в своей главе"
+- name: Пакеты шары
+  ansible.builtin.apt:
+    name:
+      - nfs-kernel-server    # NFSv4-сервер: nfs-utils 2.8.3 в Trixie
+      - rsync                # и клиент, и демон (873 — транспорт lsyncd)
+      - lsyncd               # догоняет реплику по inotify (2.2.3 в Trixie)
+    state: present
+
+- name: Каталог состояния — вне каталога кода
+  ansible.builtin.file:
+    path: "{{ nfs_dir }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0750"
+
+- name: Экспорт — отдельным файлом (обновления пакета не трогают)
+  ansible.builtin.template:
+    src: vitrina.exports.j2
+    dest: /etc/exports.d/vitrina.exports
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Перечитать экспорты
+
+- name: Только NFSv4 — конфиг nfsd
+  ansible.builtin.copy:
+    dest: /etc/nfs.conf.d/vitrina.conf
+    content: |
+      [nfsd]
+      vers3=n
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Перезагрузить nfs-server
+
+- name: NFSv4 обходится без rpcbind — маскируем, чтобы молчал и не слушал
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    masked: true
+  loop:
+    - rpcbind.service
+    - rpcbind.socket
+    - rpc-statd.service
+
+- name: Демон rsync — транспорт шары внутри пары
+  ansible.builtin.template:
+    src: rsyncd.conf.j2
+    dest: /etc/rsyncd.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Перезагрузить rsync
+
+- name: Служба rsync работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: rsync
+    state: started
+    enabled: true
+
+- name: Конфиг lsyncd — для первичного узла
+  ansible.builtin.template:
+    src: lsyncd.conf.lua.j2
+    dest: /etc/lsyncd/lsyncd.conf.lua
+    owner: root
+    group: root
+    mode: "0644"
+  when: nfs_export_state == 'primary'    # однонаправленный: гоняет только актив
+  notify: Перезагрузить lsyncd
+
+- name: Служба lsyncd работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: lsyncd
+    state: started
+    enabled: true
+  when: nfs_export_state == 'primary'
+
+- name: Служба NFS работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: nfs-server
+    state: started
+    enabled: true
+  # В контейнере молекулы ядра nfsd нет (docker не пробрасывает модули) —
+  # честная граница: след проверяем файлами, поведение — на живом парке
+  when: ansible_virtualization_type != 'docker'

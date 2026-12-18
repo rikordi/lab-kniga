@@ -1,0 +1,24 @@
+bind 0.0.0.0
+port 6379
+protected-mode yes
+
+{% if redis_requirepass %}
+# Пароль — из vault; masterauth — тот же ключ: реплике нужен доступ к мастеру,
+# на мастере эта директива безвредна (она включается, когда узел сам реплика)
+requirepass {{ redis_requirepass }}
+masterauth {{ redis_requirepass }}
+{% else %}
+# Боевой пароль приходит из vault (гл. 8); здесь его нет — песочница молекулы
+# и локальные тесты работают с protected-mode без пароля (доступ — только с узла)
+{% endif %}
+
+dir /var/lib/redis
+# Персистентность: RDB-снапшоты по умолчанию. Redis хранит то, что потерять можно:
+# сессия — перелогин, кэш — пересчёт. Снапшот — уступка на перезапуск, не гарантия.
+loglevel notice
+logfile /var/log/redis/redis-server.log
+
+{% if db_role | default('active') == 'replica' %}
+# Роль пары — из инвентаря (гл. 6): реплика догоняет партнёра
+replicaof {{ vip_peer }} 6379
+{% endif %}

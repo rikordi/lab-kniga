@@ -1,5 +1,20 @@
 ---
-# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
-- name: Заготовка роли redis
-  ansible.builtin.debug:
-    msg: "Роль redis — заготовка, наполнение в своей главе"
+- name: Пакеты Redis
+  ansible.builtin.apt:
+    name: redis-server       # тянет redis-tools — redis-cli приедет сам
+    state: present
+
+- name: Конфиг Redis — шаблон
+  ansible.builtin.template:
+    src: redis.conf.j2
+    dest: /etc/redis/redis.conf
+    owner: root
+    group: redis
+    mode: "0640"             # пароль внутри — читать может только служба
+  notify: Перезагрузить Redis
+
+- name: Служба Redis работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: redis-server
+    state: started
+    enabled: true

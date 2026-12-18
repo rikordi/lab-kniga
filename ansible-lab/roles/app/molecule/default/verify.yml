@@ -27,4 +27,15 @@
         success_msg: "роль app: секрет db.php — ок"
         fail_msg: "роль app: нет /etc/vitrina/db.php"
 
+    - name: Секрет Redis на месте
+      ansible.builtin.stat:
+        path: "/etc/vitrina/redis.php"
+      register: s_3
+
+    - name: "Секрет redis.php — на месте"
+      ansible.builtin.assert:
+        that: "s_3.stat.exists"
+        success_msg: "роль app: секрет redis.php — ок"
+        fail_msg: "роль app: нет /etc/vitrina/redis.php"
+
 # molecule: наполняется в главе роли — «роль без теста — гипотеза».

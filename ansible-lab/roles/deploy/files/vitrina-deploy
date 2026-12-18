@@ -2,6 +2,8 @@
 # vitrina-deploy — конвейер витрины: из bare-репозитория на web-пару (интерлюдия 5¾).
 # Мастер-копия; на mon живёт в /usr/local/bin/vitrina-deploy, владелец deploy.
 # Вызывается из hooks/post-receive (по push) или руками (после пересборки узла).
+# v2 (гл. 8): -x — код не пересекает границы файловых систем; uploads — отдельная
+# шара (устав п. 10), rsync --delete без -x вычистил бы её при первом push.
 REV="${1:-HEAD}"
 STAGE=/srv/git/vitrina-stage
 mkdir -p "$STAGE"                           # первый прогон: staging ещё не создан
@@ -11,7 +13,7 @@ rm -rf "$STAGE/.git"                        # узлам история не н�
 
 FAIL=""
 for NODE in deploy@web-01.lab.home deploy@web-02.lab.home; do
-    if rsync -a --delete "$STAGE/" "$NODE:/var/www/vitrina/"; then
+    if rsync -a --delete -x "$STAGE/" "$NODE:/var/www/vitrina/"; then
         echo "OK: $NODE"
     else
         echo "СБОЙ: $NODE"

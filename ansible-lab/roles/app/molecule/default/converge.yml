@@ -9,5 +9,6 @@
     vip_db: "10.10.20.20"
     vault_vitrina_db: "vitrina"
     vault_vitrina_pass: "mol-pass"
+    vault_redis_pass: "mol-pass"      # гл. 8: сессии и кэш; боевой — в group_vars/all/vault.yml
   roles:
     - role: app

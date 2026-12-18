@@ -4,5 +4,8 @@
   hosts: all
   become: true
   gather_facts: true
+  vars:
+    # молекула — не db-пара: декларируем роль узла явно, пароль — пуст (protected-mode)
+    db_role: active
   roles:
     - role: redis

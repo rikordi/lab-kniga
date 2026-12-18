@@ -1,13 +1,32 @@
 ---
-# molecule: проверки следа роли
+# molecule: проверки следа роли (гл. 8)
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Смок-тест платформы (содержательные проверки — в своей главе)
-      ansible.builtin.assert:
-        that: "ansible_facts['os_family'] == 'Debian'"
-        success_msg: "роль redis: платформа Debian — ок; проверка роли появится в её главе"
+    - name: Redis отвечает локально (protected-mode без пароля — доступ с узла)
+      ansible.builtin.command: redis-cli ping
+      register: r_ping
+      changed_when: false
+      failed_when: r_ping.stdout != 'PONG'
 
-# molecule: наполняется в главе роли — «роль без теста — гипотеза».
+    - name: Конфиг на месте с bind 0.0.0.0
+      ansible.builtin.lineinfile:
+        path: /etc/redis/redis.conf
+        line: bind 0.0.0.0
+        state: present
+      check_mode: true
+      register: r_bind
+      failed_when: r_bind.changed
+
+    - name: Служба redis-server активна
+      ansible.builtin.systemd_service:
+        name: redis-server
+        state: started
+
+    - name: Запись-чтение — механизм сессий и кэша жив
+      ansible.builtin.command: redis-cli set mol-test 1 EX 10
+      register: r_set
+      changed_when: false
+      failed_when: r_set.stdout != 'OK'

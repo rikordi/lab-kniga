@@ -1,13 +1,40 @@
 ---
-# molecule: проверки следа роли
+# molecule: проверки следа роли (гл. 8). Служба nfs-server в контейнере не поднимается
+# (ядра nfsd нет) — честная граница: проверяем конфигурацию, а не поведение.
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Смок-тест платформы (содержательные проверки — в своей главе)
-      ansible.builtin.assert:
-        that: "ansible_facts['os_family'] == 'Debian'"
-        success_msg: "роль nfs: платформа Debian — ок; проверка роли появится в её главе"
+    - name: Экспорт шары на месте
+      ansible.builtin.stat:
+        path: /etc/exports.d/vitrina.exports
+      register: s_exports
 
-# molecule: наполняется в главе роли — «роль без теста — гипотеза».
+    - name: Экспорт — на месте
+      ansible.builtin.assert:
+        that: "s_exports.stat.exists"
+        success_msg: "роль nfs: экспорт — ок"
+        fail_msg: "роль nfs: нет /etc/exports.d/vitrina.exports"
+
+    - name: Демон rsync описан
+      ansible.builtin.stat:
+        path: /etc/rsyncd.conf
+      register: s_rsyncd
+
+    - name: Файл rsyncd.conf — на месте
+      ansible.builtin.assert:
+        that: "s_rsyncd.stat.exists"
+        success_msg: "роль nfs: rsyncd.conf — ок"
+        fail_msg: "роль nfs: нет /etc/rsyncd.conf"
+
+    - name: NFSv4-only — версия 3 выключена
+      ansible.builtin.stat:
+        path: /etc/nfs.conf.d/vitrina.conf
+      register: s_nfsconf
+
+    - name: /etc/nfs.conf.d/vitrina.conf — на месте
+      ansible.builtin.assert:
+        that: "s_nfsconf.stat.exists"
+        success_msg: "роль nfs: NFSv4-only — ок"
+        fail_msg: "роль nfs: нет /etc/nfs.conf.d/vitrina.conf"

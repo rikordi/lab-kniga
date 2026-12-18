@@ -1,0 +1,7 @@
+# Транспорт шары внутри db-пары (гл. 8): файлы и права www-data
+uid = www-data
+gid = www-data
+[vitrina]
+    path = {{ nfs_dir }}
+    hosts allow = 10.10.20.31 10.10.20.32
+    read only = false
