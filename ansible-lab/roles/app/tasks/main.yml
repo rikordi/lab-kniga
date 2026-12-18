@@ -20,12 +20,13 @@
     group: www-data
     mode: "0750"
 
-- name: Код витрины из репозитория (устав п. 10)
-  ansible.builtin.git:
-    repo: "{{ app_git_repo }}"
-    dest: /var/www/vitrina
-    version: "{{ app_git_version }}"
-  notify: Перезагрузить php-fpm
+- name: Корень витрины — конвейеру кода (интерлюдия 5¾)
+  ansible.builtin.file:
+    path: /var/www/vitrina
+    state: directory
+    owner: deploy
+    group: deploy
+    mode: "0755"
 
 - name: php-fpm работает и живёт после ребута
   ansible.builtin.systemd_service:

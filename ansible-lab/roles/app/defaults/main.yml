@@ -1,4 +1,2 @@
 ---
-app_git_repo: "https://github.com/vash_login/vitrina.git"
-app_git_version: main
 app_state_dir: /var/lib/vitrina
