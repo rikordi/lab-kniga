@@ -4,6 +4,7 @@
 # Вызывается из hooks/post-receive (по push) или руками (после пересборки узла).
 REV="${1:-HEAD}"
 STAGE=/srv/git/vitrina-stage
+mkdir -p "$STAGE"                           # первый прогон: staging ещё не создан
 
 git --work-tree="$STAGE" checkout -f "$REV"
 rm -rf "$STAGE/.git"                        # узлам история не нужна — только код
@@ -19,7 +20,7 @@ for NODE in deploy@web-01.lab.home deploy@web-02.lab.home; do
 done
 
 if [ -n "$FAIL" ]; then
-    echo "Развёрнуто частично:$FAIL"
+    echo "Развёрнуто частично: $FAIL"
     exit 1
 fi
 echo "Развёрнуто: $REV → web-01, web-02"
