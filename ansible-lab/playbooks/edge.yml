@@ -1,9 +1,10 @@
 ---
-# Заготовка под главы 9 (мониторинг) и 3 (dns на mon)
-- name: Узел mon — dns, pki, zabbix
+# Точка сборки гл. 3 (Ansible и песочница) и гл. 9 (мониторинг)
+- name: Узел mon — docker, dns, pki, zabbix
   hosts: mon
   become: true
   roles:
+    - docker    # движок песочницы: молекула живёт там же, где Ansible (Р-2 этап 4)
     - dns
     - pki
     - zabbix

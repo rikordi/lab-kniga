@@ -22,12 +22,12 @@
 | 00-chapter-git.md | заморожено (v1.1) | лёгкий проход 18.12 — на вердикт |
 | 01-chapter-return.md | заморожено (v1.2) | лёгкий проход 18.12 — на вердикт; сопроводительный лист в spravki/ |
 | 02-chapter-virtualization.md | заморожено (v1.1) | лёгкий проход 18.12 — на вердикт |
-| 03-chapter-ansible.md | заморожено (v1.4) | проход 18.12 + переименование коллекции (ansible.mysql) |
-| 04-chapter-security.md | заморожено (v1.1) | проход 18.12 — на вердикт; карта портов выправлена по гл. 6 |
+| 03-chapter-ansible.md | заморожено (v1.5) | v1.4 — проход 18.12 + ansible.mysql; v1.5 — установка docker на mon (движок песочницы, п. 6) и роль docker в разделе о молекуле — на вердикт |
+| 04-chapter-security.md | заморожено (v1.2) | v1.1 — проход 18.12, карта портов по гл. 6; v1.2 — сниппет 4.5: свой стол + `destroy` вместо `flush ruleset`, forward для docker0 — на вердикт |
 | 05-chapter-web.md | растёт (v1.3) | проход 18.12: роль web по справке nginx-boilerplate (лог-формат, try_files, таймауты, фавикон); web.yml — порядок по договору гл. 4; ловушка 5.9 |
 | 05.75-interlude-deploy.md | растёт (v1.1) | v1.0 УТВЕРЖДЕНА 18.12; v1.1 — проход 18.12: «деплоим», «частично: $FAIL», mkdir -p staging в конвейере — на вердикт |
 | 06-chapter-database.md | заморожено (v1.2) | v1.0 УТВЕРЖДЕНА 18.12; v1.1 — ansible.mysql; v1.2 — сниппет 6.6: двери VRRP lb-пары на витрине (карта 4.4) — на вердикт |
-| 07-chapter-balancer.md | НАПИСАНА (v1.0) | балансировка и VIP, учение №7; роль lb боевая, vip — «роль пар» — на вердикт |
+| 07-chapter-balancer.md | заморожено (v1.0) | УТВЕРЖДЕНА словом Rikordi 19.12 («фиксируем»); роль lb боевая, vip — «роль пар» |
 | 09-chapter-certificates.md | растёт | переименован Rikordi; ядро монит. — по плану, заготовка 9.6–9.14 — сертификаты |
 | wisdoms.md | дышит (v5) | истина — мастер, раздел 8 |
 
@@ -60,18 +60,19 @@
 
 | Роль | Статус |
 |---|---|
-| common | заморожено (боевая: учётки, sudo с validate, ssh-гигиена, рендер nftables; lint-проход 18.12) |
+| common | растёт (v1.1: шаблон nftables — собственный стол `inet filter`, `destroy` вместо `flush ruleset`, forward для docker0 — соседство с docker на mon) — на вердикт |
 | web | растёт (v1.1: + лог-формат conf.d, try_files, таймауты fastcgi, фавикон 204 — по справке nginx-boilerplate-razbor; порядок web.yml выправлен) |
 | app | растёт (v1.2: секрет подключения из vault — `/etc/vitrina/db.php`; код — деплой-конвейер) |
+| docker | боевая (mon: docker.io 26.1 + docker-cli из репо Debian 13; группа без sudo; daemon.json — ротация журналов; без molecule — сама и есть среда) |
 | net-tune, fs-tune | заморожено (базовые профили, прошивка №1) |
 | mariadb, vip | растут → боевая для db-пары (гл. 6: репликация GTID; keepalived unicast с health-check) |
-| dns, pki, lb, wordpress, redis, nfs, zabbix, deploy, backup | растут (заготовки с порт-декларациями; `deploy` — с конвейером витрины в `files/`) |
+| dns, pki, wordpress, redis, nfs, zabbix, deploy, backup | растут (заготовки с порт-декларациями; `deploy` — с конвейером витрины в `files/`) |
 | playbooks: site, gate, web | заморожено (боевые) |
-| playbooks: edge | растут (заготовки) |
+| playbooks: edge, lb | растут (edge: docker — боевая, dns/pki/zabbix — заготовки; lb — боевая, гл. 7) |
 | playbooks: data | боевая (гл. 6: база, VIP db-пары) |
-| inventories/dev/ | дышит (гл. 6: host_vars db-пары; `group_vars/db/vault.yml` — шифровка, создаётся на mon) |
+| inventories/dev/ | дышит (гл. 6: db-пара; гл. 7: lb/web-пары; host_vars/mon.yml — docker_users; `group_vars/db/vault.yml` — создаётся на mon) |
 
-> **Рефакторинг ролей — этап 1 (18.12, решение Р-2):** единый скелет вшит во все 16 ролей:
+> **Рефакторинг ролей (Р-2):** этап 1 (18.12) — единый скелет во всех ролях (17-я, `docker`, вшита этапом 4);
 > `meta/main.yml`, `README.md`, `molecule/default/` (converge + verify) — где сценарий возможен
 > (боевые: проверки следа; заготовки: смок-тест платформы, содержательные проверки появятся
 > с главами). `net-tune`/`fs-tune` — без molecule: sysctl/udev в docker-контейнере недоступны.
@@ -106,4 +107,4 @@
 3. Списание файла — здесь, с основанием переноса (куда вшит / куда переехал).
 4. Версии мастера и структуры растут только через вердикт Rikordi (устав п. 3).
 
-*Версия манифеста: v3.8, 18.12 (сборка v11.8: гл. 7 НАПИСАНА (v1.0, на вердикт); роль lb — боевая, роль vip — «роль пар» (обобщение, v2.0), host_vars lb/web-пары, плейбук lb.yml, сужение web-дверей, порт-декларации в mariadb/vip, порядок ролей в data.yml; гл. 5 → v1.3, гл. 6 → v1.2).*
+*Версия манифеста: v3.9, 19.12 (сборка v11.9: Р-2 этап 4 — молекула дожила до движка: роль docker — боевая (docker.io 26.1 + docker-cli из репо Debian 13, группа без sudo, daemon.json), nftables — свой стол `inet filter` + `destroy` вместо `flush ruleset`, forward для docker0; гл. 3 → v1.5, гл. 4 → v1.2; гл. 7 — утверждена словом Rikordi 19.12 («фиксируем»); план стенда переработан (v2, молекула — отдельным этапом).*

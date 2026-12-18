@@ -1,0 +1,39 @@
+---
+# Роль docker — движок песочницы на mon (гл. 3; вшито по слову Rikordi 19.12).
+# Молекула гоняет роли в контейнерах; движок живёт там же, где Ansible.
+- name: Пакеты Docker
+  ansible.builtin.apt:
+    name: "{{ docker_packages }}"
+    state: present
+
+- name: Настройки демона — лимиты журнала (контейнеры молекулы шумят)
+  ansible.builtin.copy:
+    dest: /etc/docker/daemon.json
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "10m", "max-file": "3" }
+      }
+    owner: root
+    group: root
+    mode: "0644"
+    validate: python3 -c "import json,sys; json.load(open(sys.argv[1]))" %s
+  notify: Перезагрузить Docker
+
+- name: Группа docker — доступ без sudo
+  ansible.builtin.group:
+    name: docker
+    state: present
+
+- name: Пользователи в группе docker — декларативный список
+  ansible.builtin.user:
+    name: "{{ item }}"
+    groups: docker
+    append: true
+  loop: "{{ docker_users }}"
+
+- name: Служба Docker работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: docker
+    state: started
+    enabled: true

@@ -102,7 +102,9 @@ fw_base:
 
 ```
 #!/usr/sbin/nft -f
-flush ruleset
+# Только наш стол: `destroy` (nft >= 1.0.8) молчит, если стола ещё нет,
+# и не сносит чужие столы — docker приносит свои (ip filter, ip nat).
+destroy table inet filter
 
 table inet filter {
     chain input {
@@ -116,12 +118,23 @@ table inet filter {
     }
     chain forward {
         type filter hook forward priority 0; policy drop;
+        ct state established,related accept
+        iifname "docker0" accept
     }
     chain output {
         type filter hook output priority 0; policy accept;
     }
 }
 ```
+
+О том, почему `destroy` вместо привычного `flush ruleset`: на mon живёт docker
+(глава 3 — движок песочницы молекулы), а через iptables-nft он приносит свои
+таблицы (`ip filter`, `ip nat`). Полный flush сносил бы и их — после первого же
+прогона `common` контейнеры молекулы остались бы без транзита, и apt внутри
+контейнера молчал бы загадочной тишиной. Собственный стол и прицельный
+`destroy` решают соседство по старому правилу: одна дверь — один хозяин.
+Цепь `forward` впервые ожила по той же причине: контейнерам нужен выход
+в интернет через NAT витрины.
 
 Слова сержанта: базовый профиль — это «стены и дверь». Розетки ставят жильцы-роли, но в щиток их вписывает `common` — и щиток всегда можно прочесть целиком одним `nft list ruleset`.
 

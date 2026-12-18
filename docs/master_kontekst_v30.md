@@ -106,7 +106,7 @@
 - Адреса узлов (кухня): mon — 10.10.20.10; web-01 — .21; web-02 — .22; db-01 — .31; db-02 — .32; lb-01 — .41; lb-02 — .42.
 - VIP: db-пары — 10.10.20.20 (NFS/база); lb-пары — 172.30.10.50 (витрина). Оба VIP — территория роли `vip` (п. 15).
 - eth0 (витрина): lb-01/02 — .51/.52; web-01/02 — .61/.62; db-01/02 — **.71/.72** (вердикт Rikordi 18.12); mon — .11 (предложение Алисы, не утверждено). Двери eth0 — только выход в интернет и вход lb/web по карте 4.4.
-- Что живёт на mon (пять служб): Ansible (джамп-хост), dnsmasq (`dns`), step-ca intermediate (`pki`), Zabbix-сервер (`zabbix`), bare-репозиторий git (гл. 12).
+- Что живёт на mon (шесть служб): Ansible (джамп-хост), Docker (движок песочницы молекулы — роль `docker`, Р-2 этап 4, слово Rikordi 19.12), dnsmasq (`dns`), step-ca intermediate (`pki`), Zabbix-сервер (`zabbix`), bare-репозиторий git (гл. 12).
 - DNS: dnsmasq, зона `lab.home`, сплит-зона, hosts-мост как fallback.
 
 ## 6. Ревизии безопасности
@@ -118,7 +118,13 @@
   `README.md`, `molecule/default/` — converge + verify; `net-tune`/`fs-tune` — без molecule:
   sysctl/udev в docker недоступны). Принцип «роль без теста — гипотеза» получил каркас.
   Драйвер molecule — docker на mon — финально (решение Rikordi 18.12: молекула — там,
-  где Ansible; ноутбук — только виртуализация и git).
+  где Ansible; ноутбук — только виртуализация и git). Р-2 этап 4 (19.12, слово Rikordi
+  «появилась молекула на mon»): движок песочницы — боевой, роль `docker`
+  (`docker.io` 26.1 + `docker-cli` из репозитория Debian 13, устав п. 6; группа
+  `docker` без sudo; daemon.json — ротация журналов); соседство с фаерволом —
+  собственный стол `inet filter` и `destroy table` вместо `flush ruleset`
+  (иначе docker-таблицы сносились бы каждым прогоном common), forward-цепь
+  для docker0; гл. 3 → v1.5, гл. 4 → v1.2. Молекулы у роли `docker` нет — она и есть среда.
 - Р-2 (план): перед гл. 5 — ревизия после обкатки клона по чек-листу v5.
 - Р-3 (план): после гл. 9 — ревизия сертификатов и мониторинга сертификатов.
 
@@ -155,7 +161,7 @@
 
 ## 10. Архитектура ролей (v14)
 
-`common` (сквозная: учётка управления + декларативные пользователи и sudo из инвентаря, ssh-гигиена, механизм фаервола) · `net-tune` (сквозная: ядро, очереди, буферы) · `fs-tune` (сквозная: планировщики I/O, dirty, swappiness, лимиты файлов) · `dns` (dnsmasq) · `pki` (step-ca, acme.sh) · `vip` (keepalived/VRRP: пары декларируют свои VIP в переменных; ранее — `keepalived`; боевая для db-пары — гл. 6: unicast, health-check `mariadb-admin ping`) · `lb` (haproxy; боевая — гл. 7: бекенды из инвентаря, stats 8404, validate) · `web` (nginx) · `app` (php-fpm и приложение из git; появится в гл. 5) · `wordpress` (вариант Б, сравнение) · `mariadb` (боевая, гл. 6: репликация GTID, read_only/super_read_only) · `redis` · `nfs` · `zabbix` (мониторинг; ранее — `mon`) · `deploy` (гл. 12) · `backup` (гл. 13).
+`common` (сквозная: учётка управления + декларативные пользователи и sudo из инвентаря, ssh-гигиена, механизм фаервола: собственный стол `inet filter`, `destroy` вместо `flush ruleset`) · `docker` (движок песочницы на mon — гл. 3, Р-2 этап 4: docker.io/docker-cli, группа без sudo, daemon.json) · `net-tune` (сквозная: ядро, очереди, буферы) · `fs-tune` (сквозная: планировщики I/O, dirty, swappiness, лимиты файлов) · `dns` (dnsmasq) · `pki` (step-ca, acme.sh) · `vip` (keepalived/VRRP: пары декларируют свои VIP в переменных; ранее — `keepalived`; боевая для db-пары — гл. 6: unicast, health-check `mariadb-admin ping`) · `lb` (haproxy; боевая — гл. 7: бекенды из инвентаря, stats 8404, validate) · `web` (nginx) · `app` (php-fpm и приложение из git; появится в гл. 5) · `wordpress` (вариант Б, сравнение) · `mariadb` (боевая, гл. 6: репликация GTID, read_only/super_read_only) · `redis` · `nfs` · `zabbix` (мониторинг; ранее — `mon`) · `deploy` (гл. 12) · `backup` (гл. 13).
 
 ## 11. Учения (1–7)
 
