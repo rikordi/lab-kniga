@@ -67,7 +67,7 @@ grep -r vault_vitrina_pass ansible-lab --include='*.yml'     # секрет ищ
 sudo apt install -y mariadb-server mariadb-client python3-pymysql
 ```
 
-`python3-pymysql` — модулям коллекции `community.mysql` нужен драйвер на целевом узле; вот зачем коллекции брали с пинами с первого дня.
+`python3-pymysql` — модулям коллекции `ansible.mysql` нужен драйвер на целевом узле; вот зачем коллекции брали с пинами с первого дня. О переименовании — ниже, в «Почему так».
 
 Что конспектируем вручную: конфиг сервера, создание базы, учётка приложения, учётка реплики, `SHOW REPLICA STATUS`. Полный текст конфига и задач — в разделах ниже; руками стоит пройти их один раз, чтобы роль была памятью о заработавшем, а не фантазией.
 
@@ -152,14 +152,14 @@ super_read_only   = {{ 1 if db_role == 'replica' else 0 }}
 ```yaml
 # активная база: состояние и учётки — здесь
 - name: База витрины
-  community.mysql.db:
+  ansible.mysql.mysql_db:
     name: "{{ vault_vitrina_db }}"
     state: present
     login_unix_socket: /run/mysqld/mysqld.sock
   when: db_role == 'active'
 
 - name: Учётка реплики (только для репликации — без базы)
-  community.mysql.user:
+  ansible.mysql.mysql_user:
     name: repl
     host: "10.10.20.%"
     password: "{{ vault_repl_pass }}"
@@ -168,7 +168,7 @@ super_read_only   = {{ 1 if db_role == 'replica' else 0 }}
   when: db_role == 'active'
 
 - name: Учётка приложения — наименьшие права
-  community.mysql.user:
+  ansible.mysql.mysql_user:
     name: vitrina
     host: "10.10.20.%"
     password: "{{ vault_vitrina_pass }}"
@@ -184,23 +184,23 @@ super_read_only   = {{ 1 if db_role == 'replica' else 0 }}
 ```yaml
 # реплика: подписка на мастера — по GTID
 - name: Подписка реплики на мастера
-  community.mysql.replication:
+  ansible.mysql.mysql_replication:
     mode: changeprimary
-    master_host: "{{ hostvars[db_master_host]['ansible_host'] }}"
-    master_user: repl
-    master_password: "{{ vault_repl_pass }}"
-    master_use_gtid: current_pos
+    primary_host: "{{ hostvars[db_master_host]['ansible_host'] }}"
+    primary_user: repl
+    primary_password: "{{ vault_repl_pass }}"
+    primary_use_gtid: current_pos
     login_unix_socket: /run/mysqld/mysqld.sock
   when: db_role == 'replica'
 
 - name: Репликация запущена
-  community.mysql.replication:
+  ansible.mysql.mysql_replication:
     mode: startreplica
     login_unix_socket: /run/mysqld/mysqld.sock
   when: db_role == 'replica'
 
 - name: Дождаться синхронизации реплики
-  community.mysql.query:
+  ansible.mysql.mysql_query:
     query: SHOW REPLICA STATUS
     login_unix_socket: /run/mysqld/mysqld.sock
   register: replica_status
@@ -595,6 +595,7 @@ ssh db-01 'sudo mariadb -e "STOP REPLICA;"
 - **Приложение — через VIP с наименьшими правами:** `SELECT,INSERT` — всё; заказы и каталог — в базе, файл и `flock` ушли.
 - **Секрет подключения — `/etc/vitrina/db.php` из vault:** конвейер не может случайно утащить секрет в репозиторий, потому что секрет живёт вне его дороги.
 - **Роли пары — данные в инвентаре:** смена `db_role` и приоритетов — коммит, а не «вечером поменяли руками».
+- **Коллекция — `ansible.mysql`:** в 2026-м community-коллекция mysql переименована; `community.mysql` осталась шимом из redirect-ов и снимается с поддержки в 6.0. Живём по циклу жизни продукта (устав п. 6): сразу пишем в новый дом — и заметили, пока книга не легла на устаревший синтаксис.
 
 ## 6.11. Проверки главы
 
@@ -640,4 +641,4 @@ curl -s http://172.30.10.61/healthz    # ожидаем: OK — база на м
 
 ---
 
-*Глава 6, v1.0 (утверждена вердиктом Rikordi 18.12). Раскат выполнен в сборке v11: строка в манифесте, пара истины v30 ↔ v15 (гл. 6 ← НАПИСАНА), хвосты мастера, правки ansible-lab.*
+*Глава 6, v1.0 — утверждена Rikordi 18.12; v1.1 (проход 18.12, на вердикт): коллекция community.mysql → ansible.mysql (модули mysql_*, параметры primary_*), строка в 6.10.*

@@ -1,7 +1,7 @@
 ---
 # data.yml — точка сборки гл. 6: база, репликация и VIP db-пары
 # redis (гл. 8) и nfs (гл. 8/11) — заготовки: роли в списке, ждут своих глав
-- name: db-пара — MariaDB и VIP (гл. 6)
+- name: Узлы db — MariaDB и VIP (гл. 6)
   hosts: db
   become: true
   roles:

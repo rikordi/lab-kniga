@@ -13,6 +13,9 @@
   ansible.builtin.template:
     src: vitrina.cnf.j2
     dest: /etc/mysql/mariadb.conf.d/60-vitrina.cnf
+    owner: root
+    group: www-data
+    mode: "0640"
   notify: Перезагрузить MariaDB
 
 - name: Служба MariaDB работает и живёт после ребута
@@ -30,14 +33,14 @@
          | map(attribute='inventory_hostname') | first }}
 
 - name: База витрины — только на активной
-  community.mysql.db:
+  ansible.mysql.mysql_db:
     name: "{{ vault_vitrina_db }}"
     state: present
     login_unix_socket: /run/mysqld/mysqld.sock
   when: db_role == 'active'
 
 - name: Учётка реплики — только для репликации, без базы
-  community.mysql.user:
+  ansible.mysql.mysql_user:
     name: repl
     host: "10.10.20.%"
     password: "{{ vault_repl_pass }}"
@@ -46,7 +49,7 @@
   when: db_role == 'active'
 
 - name: Учётка приложения — наименьшие права
-  community.mysql.user:
+  ansible.mysql.mysql_user:
     name: vitrina
     host: "10.10.20.%"
     password: "{{ vault_vitrina_pass }}"
@@ -55,23 +58,23 @@
   when: db_role == 'active'
 
 - name: Подписка реплики на мастера
-  community.mysql.replication:
+  ansible.mysql.mysql_replication:
     mode: changeprimary
-    master_host: "{{ hostvars[db_master_host]['ansible_host'] }}"
-    master_user: repl
-    master_password: "{{ vault_repl_pass }}"
-    master_use_gtid: current_pos
+    primary_host: "{{ hostvars[db_master_host]['ansible_host'] }}"
+    primary_user: repl
+    primary_password: "{{ vault_repl_pass }}"
+    primary_use_gtid: current_pos
     login_unix_socket: /run/mysqld/mysqld.sock
   when: db_role == 'replica'
 
 - name: Репликация запущена
-  community.mysql.replication:
+  ansible.mysql.mysql_replication:
     mode: startreplica
     login_unix_socket: /run/mysqld/mysqld.sock
   when: db_role == 'replica'
 
 - name: Дождаться синхронизации реплики
-  community.mysql.query:
+  ansible.mysql.mysql_query:
     query: SHOW REPLICA STATUS
     login_unix_socket: /run/mysqld/mysqld.sock
   register: replica_status

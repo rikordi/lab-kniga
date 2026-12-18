@@ -24,7 +24,7 @@
   loop: "{{ lab_users }}"
   when: item.sudo | default(false)
 
-- name: ssh-гигиена — root без пароля (Р-1)
+- name: SSH-гигиена — root без пароля (Р-1)
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
     regexp: '^PermitRootLogin'
@@ -39,6 +39,9 @@
   ansible.builtin.template:
     src: nftables.conf.j2
     dest: /etc/nftables.conf
+    owner: root
+    group: root
+    mode: "0644"
     validate: "nft -c -f %s"
   notify: Перезагрузить nftables
 

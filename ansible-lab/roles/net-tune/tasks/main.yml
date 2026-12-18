@@ -1,6 +1,6 @@
 ---
 # Прошивка №1: базовые сетевые профили — без глубины (полный разбор — гл. 10)
-- name: somaxconn — очередь подключений
+- name: Очередь подключений — somaxconn
   ansible.posix.sysctl:
     name: net.core.somaxconn
     value: "1024"

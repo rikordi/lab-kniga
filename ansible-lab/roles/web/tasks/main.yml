@@ -12,12 +12,18 @@
   ansible.builtin.template:
     src: 00-lab-logformat.conf.j2
     dest: /etc/nginx/conf.d/00-lab-logformat.conf
+    owner: root
+    group: root
+    mode: "0644"
   notify: Перезагрузить nginx
 
 - name: Сайт витрины — шаблон
   ansible.builtin.template:
     src: vitrina.conf.j2
     dest: /etc/nginx/sites-available/vitrina.conf
+    owner: root
+    group: root
+    mode: "0644"
   notify: Перезагрузить nginx
 
 - name: Сайт витрины — активен
@@ -33,7 +39,7 @@
     state: absent
   notify: Перезагрузить nginx
 
-- name: nginx работает и живёт после ребута
+- name: Nginx работает и живёт после ребута
   ansible.builtin.systemd_service:
     name: nginx
     state: started

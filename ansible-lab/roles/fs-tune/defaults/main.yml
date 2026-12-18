@@ -1,2 +1,3 @@
 ---
 fs_tune_profile: base
+fs_tune_noatime_paths: []   # точки fstab для noatime — гл. 11 включит по замерам

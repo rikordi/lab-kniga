@@ -63,8 +63,8 @@ collections:
     version: ">=1.6.0,<2.0.0"
   - name: community.general
     version: ">=10.0.0,<11.0.0"
-  - name: community.mysql
-    version: ">=3.10.0,<4.0.0"
+  - name: ansible.mysql
+    version: ">=5.2.0,<6.0.0"
   - name: community.postgresql
     version: ">=3.5.0,<4.0.0"
   - name: community.crypto
@@ -79,7 +79,7 @@ requirements.yml`. Пины — по духу устава п. 6: на подд�
 коллекции обновляются чаще ядра Ansible.
 
 Вторая половина зависимостей — питоновская, о ней обычно забывают: коллекции —
-обёртки, а под ними библиотеки. `community.mysql` попросит PyMySQL,
+обёртки, а под ними библиотеки. `ansible.mysql` попросит PyMySQL,
 `community.postgresql` — psycopg2, `community.zabbix` — модуль zabbix-api.
 Для pipx-окружения это делается на месте:
 

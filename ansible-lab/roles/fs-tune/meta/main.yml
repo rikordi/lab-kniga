@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  role_name: fs-tune
+  role_name: fs_tune
   author: Rikordi
   description: "планищик I/O для virtio, noatime — по методике «замер→правка→замер→откат»"
   license: MIT

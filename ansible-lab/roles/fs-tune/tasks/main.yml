@@ -4,13 +4,18 @@
   ansible.builtin.copy:
     dest: /etc/udev/rules.d/60-virtio-scheduler.rules
     content: 'ACTION=="add|change", KERNEL=="vd[ab]", ATTR{queue/scheduler}="mq-deadline"\n'
+    owner: root
+    group: root
+    mode: "0644"
   notify: Перечитать udev
 
-- name: Прямая запись журнала — noatime в fstab
+- name: Noatime на выбранных точках монтирования — декларативный список (гл. 11 включит по замерам)
   ansible.builtin.replace:
     path: /etc/fstab
-    regexp: '(?<!noatime,)\s+'
-    replace: ' noatime,'
+    regexp: '^([^\s]+\s+{{ item | regex_escape }}\s+[^\s]+\s+)(?!\S*noatime)(\S+)(\s+\S+\s+\S+\s*)$'
+    replace: '\1\2,noatime\3'
+    backup: true
+  loop: "{{ fs_tune_noatime_paths | default([]) }}"
   when: false   # базовая прошивка: fstab не трогаем, методика «замер→правка→замер→откат» — гл. 11
 
 - name: Убедиться, что noatime в fstab (если правили руками)

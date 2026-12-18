@@ -213,7 +213,7 @@ server {
     state: absent
   notify: Перезагрузить nginx
 
-- name: nginx работает и живёт после ребута
+- name: Nginx работает и живёт после ребута
   ansible.builtin.systemd_service:
     name: nginx
     state: started
@@ -267,7 +267,7 @@ server {
     version: main
   notify: Перезагрузить php-fpm
 
-- name: php-fpm работает и живёт после ребута
+- name: PHP-FPM работает и живёт после ребута
   ansible.builtin.systemd_service:
     name: php8.4-fpm
     state: started

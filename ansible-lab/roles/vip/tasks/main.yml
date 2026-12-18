@@ -10,6 +10,9 @@
   ansible.builtin.template:
     src: keepalived.conf.j2
     dest: /etc/keepalived/keepalived.conf
+    owner: root
+    group: root
+    mode: "0644"
     validate: keepalived --config-test -f %s
   notify: Перезагрузить keepalived
 

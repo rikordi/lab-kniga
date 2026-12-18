@@ -1,0 +1,11 @@
+---
+# Стиль выравнивания лабы: потоки как таблицы — пробелы после запятой разрешены.
+extends: default
+rules:
+  line-length: disable
+  truthy: disable
+  comments: disable
+  comments-indentation: disable
+  commas: {max-spaces-after: -1}
+  braces: {max-spaces-inside: -1}
+  octal-values: disable

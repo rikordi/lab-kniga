@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  role_name: net-tune
+  role_name: net_tune
   author: Rikordi
   description: "базовые профили сети: somaxconn, буферы TCP"
   license: MIT

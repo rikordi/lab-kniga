@@ -1,6 +1,6 @@
 ---
 # Заготовка под главы 9 (мониторинг) и 3 (dns на mon)
-- name: mon — dns, pki, zabbix
+- name: Узел mon — dns, pki, zabbix
   hosts: mon
   become: true
   roles:
