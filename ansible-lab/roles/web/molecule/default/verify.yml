@@ -16,4 +16,15 @@
         success_msg: "роль web: конфиг витрины — ок"
         fail_msg: "роль web: нет /etc/nginx/sites-available/vitrina.conf"
 
+    - name: Лог-формат лабы
+      ansible.builtin.stat:
+        path: "/etc/nginx/conf.d/00-lab-logformat.conf"
+      register: s_2
+
+    - name: "Лог-формат — на месте"
+      ansible.builtin.assert:
+        that: "s_2.stat.exists"
+        success_msg: "роль web: лог-формат — ок"
+        fail_msg: "роль web: нет /etc/nginx/conf.d/00-lab-logformat.conf"
+
 # molecule: наполняется в главе роли — «роль без теста — гипотеза».

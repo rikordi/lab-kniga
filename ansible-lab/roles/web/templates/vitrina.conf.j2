@@ -5,10 +5,21 @@ server {
     root /var/www/vitrina;
     index index.php;
 
+    access_log /var/log/nginx/vitrina-access.log main;
+
+    location = /favicon.ico {
+        access_log off;        # иконка — не фонарь, а шум в логе
+        log_not_found off;     # нет иконки — не инцидент
+        return 204;            # замена empty_gif из прошлого десятилетия
+    }
+
     location ~ \.php$ {
+        try_files $uri =404;   # код приезжает из git — файл либо есть, либо 404
         include fastcgi.conf;
         fastcgi_pass unix:/run/php/php-fpm-vitrina.sock;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_connect_timeout 5s;    # сокет локальный: дольше 5 с коннекта — что-то сломано
+        fastcgi_read_timeout 15s;      # карточка и заказ не должны висеть; дефолт 60 s прячет лаг
     }
 
     location = /healthz {

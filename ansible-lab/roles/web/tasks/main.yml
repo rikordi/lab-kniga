@@ -8,6 +8,12 @@
   ansible.builtin.set_fact:
     fw_role_ports: "{{ fw_role_ports | default([]) + web_fw_ports }}"
 
+- name: Лог-формат лабы — шаблон
+  ansible.builtin.template:
+    src: 00-lab-logformat.conf.j2
+    dest: /etc/nginx/conf.d/00-lab-logformat.conf
+  notify: Перезагрузить nginx
+
 - name: Сайт витрины — шаблон
   ansible.builtin.template:
     src: vitrina.conf.j2
