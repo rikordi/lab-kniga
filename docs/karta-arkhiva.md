@@ -1,11 +1,11 @@
 # Карта архива — 19.12
 
-> Пара истины: **master_kontekst v39 ↔ kniga_struktura v23**. Прежние пары v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v40 ↔ kniga_struktura v24**. Прежние пары v39/v23, v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
 | kniga/ | пролог (`prolog.md`, v2.2), toc, главы 0–9 (гл. 9 — файл `09-chapter-monitoring.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v39, struktura v23, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
+| docs/ | master v40, struktura v24, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
 | progon/ | prohod-0-1 … prohod-9 (8 листов) | слово Rikordi 19.12: листы прохода переехали из spravki/ |
 | spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi; rol-refaktoring-3/4.md и stil-prohoda.md списаны (19.12, ~22:30) |
 | ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые 11: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix; заготовки: pki, wordpress, backup, deploy |
