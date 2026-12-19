@@ -1,3 +1,3 @@
-# Фонарь гл. 6: отставание реплики в секундах. Читает пользователь наблюдения
+# Гл. 6: отставание реплики в секундах. Читает пользователь наблюдения
 # zabbixmon — REPLICATION SLAVE ADMIN, никаких ключей от данных витрины.
 UserParameter=vitrina.repl.lag, mariadb -N -u zabbixmon -p"{{ vault_zabbix_mon }}" -e "SHOW REPLICA STATUS\\G" | sed -n "s/.*Seconds_Behind_Master: //p"

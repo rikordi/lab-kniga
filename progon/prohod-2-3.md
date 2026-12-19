@@ -28,3 +28,5 @@
 1. `host_key_checking` → True в `ansible.cfg` (вшито).
 2. `site.yml` → импорт `gate.yml` добавлен (вшито).
 3. `community.postgresql` → оставить: на будущее, Zabbix-бэкенд (комментарий в requirements.yml).
+
+> Пометка 19.12 (20:53): решение пересмотрено словом Rikordi — «ролей таких не делаем пока»: коллекция снята из requirements.yml и глав 3/6; п. 3 выше — история прохода.

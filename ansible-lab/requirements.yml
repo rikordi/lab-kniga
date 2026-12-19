@@ -9,4 +9,4 @@ collections:
   - name: community.crypto
     version: ">=2.22.0,<3.0.0"
   - name: community.zabbix
-    version: ">=3.2.0,<4.0.0"   # фонарь гл. 12: автоматизация морды Zabbix (решение Rikordi 18.12)
+    version: ">=3.2.0,<4.0.0"   # гл. 12: автоматизация морды Zabbix (решение Rikordi 18.12)

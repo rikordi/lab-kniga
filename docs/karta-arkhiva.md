@@ -1,11 +1,11 @@
 # Карта архива — 19.12
 
-> Пара истины: **master_kontekst v34 ↔ kniga_struktura v18**. Прежние пары v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v35 ↔ kniga_struktura v19**. Прежние пары v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
 | kniga/ | пролог (`prolog.md`, v2.2), toc, главы 0–9 (гл. 9 — файл `09-chapter-monitoring.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v34, struktura v18, karta-arkhiva, stand_build_plan-v5 | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план v5 — правится на месте по слову Rikordi 20:22 |
+| docs/ | master v35, struktura v19, karta-arkhiva, stand_build_plan-v5 | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план v5 — правится на месте по слову Rikordi 20:22 |
 | progon/ | prohod-0-1 … prohod-9 (8 листов) | слово Rikordi 19.12: листы прохода переехали из spravki/ |
 | spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, rol-refaktoring-3/4.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi |
 | ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые 11: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix; заготовки: pki, wordpress, backup, deploy |
@@ -14,7 +14,7 @@
 ## Пометки
 
 - Глава 5, раздел 5.8 — Битрикс-рассказ вшит дословно (сверка с заготовкой пройдена).
-- Ловушка 5.9: заказы web-01 и web-02 не видят друг друга — фонари глав 6 и 8.
+- Ловушка 5.9: заказы web-01 и web-02 не видят друг друга — заделы глав 6 и 8.
 - Адресация по истине (раздел 5): mon .10, web .21/.22, db .31/.32, lb .41/.42, VIP db .20, VIP lb 172.30.10.50.
 - Интерлюдия 5¾ утверждена 18.12: bare на mon, деплой mon → web, роль `app` — окружение; код — конвейер `/usr/local/bin/vitrina-deploy` (мастер-копия — `ansible-lab/roles/deploy/files/`).
 - Глава 6 утверждена 18.12: MariaDB 11.8 (GTID), vault — Р-1.2, VIP db-пары 10.10.20.20, учение №6 вшито (6.8), ловушка 5.9 погашена (6.11).

@@ -6,5 +6,5 @@
 - **Статус:** боевая (гл. 9, v1.1). Molecule: агентный режим — converge + verify. Серверный стек (БД на паре базы, морда, импорт схемы) — учением на mon: молекула не умеет MariaDB-пару.
 - **Вердикт Rikordi 19.12 (20:22):** Zabbix 8.0 LTS из официального репозитория Zabbix (Deb822 + ключ в keyrings); БД мониторинга — на боевых мощностях, пара базы (MariaDB 11.8, дверь 3306 от mon уже в декларации mariadb); PostgreSQL — упоминание на случай отдельных мощностей. Первичный узел пары роль находит сама — по `@@global.read_only`, как хук переключения в учении №6.
 - **Секреты:** `vault_zabbix_db` (БД мониторинга — `group_vars/all/vault.yml`), `vault_zabbix_mon` (пользователь наблюдения zabbixmon, `group_vars/db/vault.yml`).
-- **UserParameters:** `vitrina.repl.lag` (Seconds_Behind_Master — фонарь гл. 6), `vitrina.redis.ping` (гл. 8).
+- **UserParameters:** `vitrina.repl.lag` (Seconds_Behind_Master — гл. 6), `vitrina.redis.ping` (гл. 8).
 - **Двери:** 10051 от кухни (активные проверки), 80 с ноутбука (морда до УЦ), 10050 — базовый профиль; 3306 на db-узлах — декларация роли.

@@ -79,8 +79,6 @@ collections:
     version: ">=10.0.0,<11.0.0"
   - name: ansible.mysql
     version: ">=5.2.0,<6.0.0"
-  - name: community.postgresql
-    version: ">=3.5.0,<4.0.0"
   - name: community.crypto
     version: ">=2.22.0,<3.0.0"
   - name: community.zabbix
@@ -94,11 +92,11 @@ requirements.yml`. Пины — по духу устава п. 6: на подд�
 
 Вторая половина зависимостей — питоновская, о ней обычно забывают: коллекции —
 обёртки, а под ними библиотеки. `ansible.mysql` попросит PyMySQL,
-`community.postgresql` — psycopg2, `community.zabbix` — модуль zabbix-api.
+`community.zabbix` — модуль zabbix-api.
 Для pipx-окружения это делается на месте:
 
 ```bash
-pipx inject ansible PyMySQL psycopg2-binary zabbix-api
+pipx inject ansible PyMySQL zabbix-api
 ```
 
 Без этой строчки плейбук упадёт с «module not found» — и не сегодня, а через
@@ -186,7 +184,7 @@ interpreter_python = auto_silent
 - sudo с проверкой (`ansible.builtin.lineinfile` + `validate: visudo -cf %s`):
   сломанный sudoers — это запертая лаба, поэтому проверяем перед записью;
 - закрытие входа root по ssh: ключи у учётки управления, root — не дверь;
-- **декларативные пользователи и sudo** (фонарь): учётка управления — первый
+- **декларативные пользователи и sudo** (задел на будущее): учётка управления — первый
   элемент списка, который `common` читает из `group_vars`/`host_vars`;
   люди и права — в переменных, механизм (`ansible.builtin.user`, фрагменты
   `/etc/sudoers.d/` с проверкой) — в роли. Полный разбор — глава 4,

@@ -2,7 +2,7 @@
 galaxy_info:
   role_name: wordpress
   author: Rikordi
-  description: "WordPress: конвейер обновлений вместо пина (гл. 1, фонарь)"
+  description: "WordPress: конвейер обновлений вместо пина (гл. 1, задел на будущее)"
   license: MIT
   min_ansible_version: "2.16"
   platforms:
