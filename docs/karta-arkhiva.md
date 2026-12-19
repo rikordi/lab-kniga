@@ -1,13 +1,13 @@
 # Карта архива — 19.12
 
-> Пара истины: **master_kontekst v38 ↔ kniga_struktura v22**. Прежние пары v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v39 ↔ kniga_struktura v23**. Прежние пары v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
 | kniga/ | пролог (`prolog.md`, v2.2), toc, главы 0–9 (гл. 9 — файл `09-chapter-monitoring.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v38, struktura v22, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
+| docs/ | master v39, struktura v23, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
 | progon/ | prohod-0-1 … prohod-9 (8 листов) | слово Rikordi 19.12: листы прохода переехали из spravki/ |
-| spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, rol-refaktoring-3/4.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi |
+| spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi; rol-refaktoring-3/4.md и stil-prohoda.md списаны (19.12, ~22:30) |
 | ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые 11: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix; заготовки: pki, wordpress, backup, deploy |
 | archive/ | master v33, struktura v17, master v32, struktura v16, master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v33/v17 сменена вердиктом Rikordi 19.12 (20:22 — сборка v11.14); v32/v16 — истина набора v11.12, переехала при сборке v11.14; пара v31/v15 сменена 19.12 (сборка v11.12); v26/v11 восстановлены по решению Rikordi; точка отсчёта 17.12 |
 
