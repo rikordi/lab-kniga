@@ -1,0 +1,8 @@
+# Сплит-зона lab.home (гл. 9): наши имена — здесь, остальное — форвардинг наверх
+domain=lab.home
+listen-address={{ dns_listen_addr }}
+bind-interfaces
+no-resolv
+server={{ dns_upstream }}
+no-hosts
+addn-hosts=/etc/dnsmasq.d/hosts.lab

@@ -1,13 +1,39 @@
 ---
-# molecule: проверки следа роли
+# molecule: проверки следа роли (гл. 9)
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Смок-тест платформы (содержательные проверки — в своей главе)
+    - name: Агент стоит
       ansible.builtin.assert:
-        that: "ansible_facts['os_family'] == 'Debian'"
-        success_msg: "роль zabbix: платформа Debian — ок; проверка роли появится в её главе"
+        that: "ansible_facts.packages['zabbix-agent2'] is defined"
+        success_msg: "роль zabbix: агент на месте"
+
+    - name: Агент смотрит на mon (Server из инвентаря-макета)
+      ansible.builtin.lineinfile:
+        path: /etc/zabbix/zabbix_agent2.conf
+        line: "Server={{ zabbix_server_addr }}"
+        state: present
+      check_mode: true
+      register: r_server
+      failed_when: r_server.changed
+
+    - name: Служба агента активна
+      ansible.builtin.systemd_service:
+        name: zabbix-agent2
+        state: started
+
+    - name: Агент слушает 10050
+      ansible.builtin.command: ss -ltn
+      register: r_ss
+      changed_when: false
+      failed_when: "'10050' not in r_ss.stdout"
+
+    - name: Серверный след у агента не появился (БД — только на mon)
+      ansible.builtin.stat:
+        path: /etc/zabbix/zabbix_server.conf
+      register: r_server_conf
+      failed_when: r_server_conf.stat.exists
 
 # molecule: наполняется в главе роли — «роль без теста — гипотеза».

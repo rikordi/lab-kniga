@@ -1,0 +1,4 @@
+# Имена контура lab.home — рендер из инвентаря (гл. 9)
+{% for h in groups['all'] %}
+{{ hostvars[h]['ansible_host'] }}    {{ h }}.lab.home
+{% endfor %}

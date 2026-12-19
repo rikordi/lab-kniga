@@ -6,4 +6,5 @@
   roles:
     - role: vip         # пара: keepalived + VIP .50 (наследие гл. 6, обобщённое)
     - role: lb          # исполнение: HAProxy с бекендами из инвентаря
+    - role: zabbix      # агент — гл. 9
     - role: common      # последним: рендерит ruleset из деклараций vip и lb

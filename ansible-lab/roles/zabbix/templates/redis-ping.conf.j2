@@ -1,0 +1,2 @@
+# UserParameter — Redis отвечает (гл. 9; пароль из vault, как в гл. 8)
+UserParameter=vitrina.redis.ping, redis-cli --no-auth-warning -a "{{ vault_redis_pass }}" ping 2>/dev/null

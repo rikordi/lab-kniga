@@ -1,5 +1,156 @@
 ---
-# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
-- name: Заготовка роли zabbix
-  ansible.builtin.debug:
-    msg: "Роль zabbix — заготовка, наполнение в своей главе"
+# Роль zabbix — боевая (гл. 9): агент на всех узлах; серверный стек — только mon.
+# Мониторинг под мониторингом: агент ставится и на сам mon (мудрость 9).
+- name: Пакет агента
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+
+- name: Конфиг агента — шаблон
+  ansible.builtin.template:
+    src: zabbix_agent2.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.conf
+    owner: root
+    group: zabbix
+    mode: "0640"
+  notify: Перезагрузить zabbix-agent2
+
+- name: Проверка реплики — пользователь мониторинга (только db-пара)
+  when: inventory_hostname in groups["db"]
+  block:
+    - name: Пользователь MariaDB для наблюдения (только чтение реплики)
+      ansible.mysql.mysql_user:
+        login_unix_socket: /run/mysqld/mysqld.sock
+        login_user: root
+        name: zabbixmon
+        host: localhost
+        password: "{{ vault_zabbix_mon }}"
+        priv: "*.*:REPLICATION SLAVE ADMIN"
+        state: present
+
+    - name: UserParameter — Seconds_Behind_Master (фонарь гл. 6)
+      ansible.builtin.template:
+        src: repl-lag.conf.j2
+        dest: /etc/zabbix/zabbix_agent2.d/repl-lag.conf
+        owner: root
+        group: zabbix
+        mode: "0640"
+      notify: Перезагрузить zabbix-agent2
+
+    - name: UserParameter — Redis отвечает (фонарь гл. 8)
+      ansible.builtin.template:
+        src: redis-ping.conf.j2
+        dest: /etc/zabbix/zabbix_agent2.d/redis-ping.conf
+        owner: root
+        group: zabbix
+        mode: "0640"
+      notify: Перезагрузить zabbix-agent2
+
+- name: Служба агента работает и живёт после ребута
+  ansible.builtin.systemd_service:
+    name: zabbix-agent2
+    state: started
+    enabled: true
+
+- name: Порт-декларация — по режиму (агент не открывает 10051)
+  ansible.builtin.set_fact:
+    fw_role_ports: "{{ zabbix_fw_ports if zabbix_mode == 'server' else [] }}"
+
+- name: Серверный стек — только узел-сервер (mon)
+  when: zabbix_mode == "server"
+  block:
+    - name: Пакеты сервера, БД и морды (из репо Debian 13, п. 6)
+      ansible.builtin.apt:
+        install_recommends: false
+        name:
+          - postgresql                 # 17 из main Debian 13
+          - zabbix-server-pgsql        # 7.0.22 LTS
+          - zabbix-frontend-php
+          - zabbix-sql-scripts
+          - nginx
+          - php8.4-fpm
+          - php8.4-pgsql
+          - php8.4-gd
+          - php8.4-mbstring
+          - php8.4-xml
+          - php8.4-bcmath
+          - php8.4-sockets
+        state: present
+
+    - name: Пользователь БД zabbix — пароль из vault
+      community.postgresql.postgresql_user:
+        name: zabbix
+        password: "{{ vault_zabbix_db }}"
+        login_unix_socket: /var/run/postgresql
+        login_user: postgres
+
+    - name: База zabbix — владелец zabbix
+      community.postgresql.postgresql_db:
+        name: zabbix
+        owner: zabbix
+        encoding: UTF-8
+        login_unix_socket: /var/run/postgresql
+        login_user: postgres
+
+    - name: Схема уже завезена? (таблица users в базе zabbix)
+      community.postgresql.postgresql_query:
+        login_db: zabbix
+        login_unix_socket: /var/run/postgresql
+        login_user: postgres
+        query: "SELECT COUNT(*) AS n FROM pg_tables WHERE schemaname = 'public' AND tablename = 'users'"
+      register: zabbix_schema
+      changed_when: false
+
+    - name: Импорт схемы Zabbix — один раз
+      ansible.builtin.shell: >-
+        set -o pipefail && zcat /usr/share/zabbix-sql-scripts/postgresql/server.sql.gz |
+        psql -d zabbix
+      args:
+        executable: /bin/bash
+      become: true
+      become_user: postgres
+      when: zabbix_schema.query_result[0].n | int == 0
+      changed_when: true
+
+    - name: Конфиг сервера — шаблон (пароль из vault)
+      ansible.builtin.template:
+        src: zabbix_server.conf.j2
+        dest: /etc/zabbix/zabbix_server.conf
+        owner: root
+        group: zabbix
+        mode: "0640"
+      notify: Перезагрузить zabbix-server
+
+    - name: Морда — vhost nginx (пока по 80 с ноутбука; 443 — замок из 9.6+)
+      ansible.builtin.template:
+        src: zabbix-ui.conf.j2
+        dest: /etc/nginx/sites-available/zabbix-ui.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Перезагрузить nginx
+
+    - name: Морда включена
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/zabbix-ui.conf
+        dest: /etc/nginx/sites-enabled/zabbix-ui.conf
+        state: link
+      notify: Перезагрузить nginx
+
+    - name: Дефолтный vhost nginx — убран (у mon одна ответственность)
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Перезагрузить nginx
+
+    - name: Сервер Zabbix работает и живёт после ребута
+      ansible.builtin.systemd_service:
+        name: zabbix-server
+        state: started
+        enabled: true
+
+    - name: Служба nginx — работает и живёт после ребута
+      ansible.builtin.systemd_service:
+        name: nginx
+        state: started
+        enabled: true

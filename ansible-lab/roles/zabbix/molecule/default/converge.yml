@@ -1,8 +1,11 @@
 ---
-# molecule: применяем роль на чистую машину (гл. 3 расскажет о test-driven подходе)
+# molecule: применяем роль в агентном режиме (гл. 3 расскажет о test-driven подходе).
+# Серверный стек (БД, импорт схемы) — учением на mon: в контейнере не граница молекулы.
 - name: Converge
   hosts: all
   become: true
   gather_facts: true
+  vars:
+    zabbix_mode: agent
   roles:
     - role: zabbix

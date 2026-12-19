@@ -1,0 +1,6 @@
+# Конфиг агента Zabbix 2 — рендер роли zabbix (гл. 9)
+Server={{ zabbix_server_addr }}
+ServerActive={{ zabbix_server_addr }}:10051
+Hostname={{ inventory_hostname }}
+
+Include=/etc/zabbix/zabbix_agent2.d/*.conf

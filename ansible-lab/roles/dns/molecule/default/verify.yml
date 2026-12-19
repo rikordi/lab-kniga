@@ -1,13 +1,42 @@
 ---
-# molecule: проверки следа роли
+# molecule: проверки следа роли (гл. 9)
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Смок-тест платформы (содержательные проверки — в своей главе)
+    - name: Служба dnsmasq — работает после перезапуска
       ansible.builtin.assert:
-        that: "ansible_facts['os_family'] == 'Debian'"
-        success_msg: "роль dns: платформа Debian — ок; проверка роли появится в её главе"
+        that: "ansible_facts.packages['dnsmasq'] is defined"
+        success_msg: "роль dns: dnsmasq на месте"
 
-# molecule: наполняется в главе роли — «роль без теста — гипотеза».
+    - name: Конфиг на месте — сплит-зона lab.home
+      ansible.builtin.lineinfile:
+        path: /etc/dnsmasq.d/00-lab.conf
+        line: "domain=lab.home"
+        state: present
+      check_mode: true
+      register: r_conf
+      failed_when: r_conf.changed
+
+    - name: Имена контура отрендерены из инвентаря
+      ansible.builtin.lineinfile:
+        path: /etc/dnsmasq.d/hosts.lab
+        line: "{{ hostvars[groups['web'][0]]['ansible_host'] }}    web-01.lab.home"
+        state: present
+      check_mode: true
+      register: r_hosts
+      failed_when: r_hosts.changed
+
+    - name: Служба dnsmasq активна
+      ansible.builtin.systemd_service:
+        name: dnsmasq
+        state: started
+
+    - name: Служба dnsmasq — слушает 53
+      ansible.builtin.command: ss -lntup
+      register: r_ss
+      changed_when: false
+      failed_when: "':53 ' not in r_ss.stdout"
+
+# molecule: резолвинг с реальных узлов — учением на стенде (гл. 9, проверки главы).

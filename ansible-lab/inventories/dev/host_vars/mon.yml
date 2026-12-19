@@ -2,3 +2,6 @@
 # mon — джамп-хост и песочница молекулы (гл. 3)
 docker_users:
   - rikordi    # молекула руками Rikordi, без sudo; после первого apply — перелогин
+
+# Роль zabbix: только здесь серверный стек (гл. 9)
+zabbix_mode: server

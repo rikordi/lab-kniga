@@ -2,7 +2,7 @@
 galaxy_info:
   role_name: zabbix
   author: Rikordi
-  description: "Zabbix-ядро: сервер на mon, агенты по декларации"
+  description: "Zabbix: агент на всех узлах, сервер на mon (PostgreSQL 17) — гл. 9"
   license: MIT
   min_ansible_version: "2.16"
   platforms:
