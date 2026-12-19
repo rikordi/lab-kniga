@@ -1,11 +1,11 @@
 # Карта архива — 19.12
 
-> Пара истины: **master_kontekst v35 ↔ kniga_struktura v19**. Прежние пары v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v36 ↔ kniga_struktura v20**. Прежние пары v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
 | kniga/ | пролог (`prolog.md`, v2.2), toc, главы 0–9 (гл. 9 — файл `09-chapter-monitoring.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v35, struktura v19, karta-arkhiva, stand_build_plan-v5 | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план v5 — правится на месте по слову Rikordi 20:22 |
+| docs/ | master v36, struktura v20, karta-arkhiva, stand_build_plan-v5 | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план v5 — правится на месте по слову Rikordi 20:22 |
 | progon/ | prohod-0-1 … prohod-9 (8 листов) | слово Rikordi 19.12: листы прохода переехали из spravki/ |
 | spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, rol-refaktoring-3/4.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi |
 | ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые 11: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix; заготовки: pki, wordpress, backup, deploy |
