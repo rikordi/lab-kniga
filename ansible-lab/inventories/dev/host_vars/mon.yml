@@ -3,5 +3,5 @@
 docker_users:
   - rikordi    # молекула руками Rikordi, без sudo; после первого apply — перелогин
 
-# Роль zabbix: только здесь серверный стек (гл. 9)
+# Мониторинг — сервер Zabbix живёт здесь (гл. 9)
 zabbix_mode: server

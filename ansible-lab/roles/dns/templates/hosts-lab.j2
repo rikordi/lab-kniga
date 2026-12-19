@@ -1,4 +1,5 @@
-# Имена контура lab.home — рендер из инвентаря (гл. 9)
-{% for h in groups['all'] %}
-{{ hostvars[h]['ansible_host'] }}    {{ h }}.lab.home
+# Имена контура lab.home — сгенерировано из инвентаря (роль dns, гл. 9).
+# Руками не править: источник — hosts.ini.
+{% for h in groups['all'] | sort %}
+{{ hostvars[h]['ansible_host'] }}    {{ h }}.{{ dns_zone }}
 {% endfor %}

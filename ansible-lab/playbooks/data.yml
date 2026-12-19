@@ -8,7 +8,7 @@
   roles:
     - role: mariadb
     - role: vip
-    - role: redis       # сессии и кэш — гл. 8
-    - role: nfs         # NFSv4-шара — гл. 8
-    - role: zabbix      # агент + проверки реплики — гл. 9
+    - role: redis       # заготовка — глава 8
+    - role: nfs         # боевая — гл. 8
+    - role: zabbix      # агент + дверь БД мониторинга для mon (гл. 9)
     - role: common      # последним: рендерит итоговый ruleset из всех деклараций

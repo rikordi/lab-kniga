@@ -1,22 +1,26 @@
 ---
-# Роль dns — боевая (гл. 9): dnsmasq на mon, зона lab.home, имена — из инвентаря.
-# Пометка Rikordi (kvm-файл): вторая зона kvm.lab.home — через addn-hosts, когда
-# ответвление раскатается; второй dnsmasq на kvm-хосте отвергнут (вердицк №8).
-- name: Пакет dnsmasq
+# Роль dns — боевая (гл. 9). dnsmasq на mon: имена контура — из инвентаря
+# (один источник — hosts.ini), сплит-резолв: lab.home — свои, остальное — шлюз.
+
+- name: Порт-декларация для common
+  ansible.builtin.set_fact:
+    fw_role_ports: "{{ fw_role_ports | default([]) + dns_fw_ports }}"
+
+- name: Пакеты dnsmasq
   ansible.builtin.apt:
     name: dnsmasq
     state: present
 
-- name: Конфиг — сплит-зона lab.home
+- name: Конфиг dnsmasq — сплит-резолв (шаблон)
   ansible.builtin.template:
     src: dnsmasq-lab.conf.j2
-    dest: /etc/dnsmasq.d/00-lab.conf
+    dest: /etc/dnsmasq.d/lab.conf
     owner: root
     group: root
     mode: "0644"
   notify: Перезагрузить dnsmasq
 
-- name: Имена контура — рендер из инвентаря
+- name: Имена контура — из инвентаря (addn-hosts)
   ansible.builtin.template:
     src: hosts-lab.j2
     dest: /etc/dnsmasq.d/hosts.lab
@@ -25,12 +29,8 @@
     mode: "0644"
   notify: Перезагрузить dnsmasq
 
-- name: Служба dnsmasq работает и живёт после ребута
+- name: Служба dnsmasq — работает и живёт после ребута
   ansible.builtin.systemd_service:
     name: dnsmasq
     state: started
     enabled: true
-
-- name: Порт-декларация
-  ansible.builtin.set_fact:
-    fw_role_ports: "{{ dns_fw_ports }}"

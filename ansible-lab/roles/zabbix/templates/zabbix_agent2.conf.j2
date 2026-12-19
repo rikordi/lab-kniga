@@ -1,6 +1,7 @@
-# Конфиг агента Zabbix 2 — рендер роли zabbix (гл. 9)
+# Zabbix agent 2 — рендер роли zabbix (гл. 9). Руками не править.
+# Пассивные проверки — только с mon; активные — агент сам несёт данные на сервер.
+LogFile=/var/log/zabbix/zabbix_agent2.log
 Server={{ zabbix_server_addr }}
 ServerActive={{ zabbix_server_addr }}:10051
 Hostname={{ inventory_hostname }}
-
 Include=/etc/zabbix/zabbix_agent2.d/*.conf

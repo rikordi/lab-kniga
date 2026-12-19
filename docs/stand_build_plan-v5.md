@@ -3,6 +3,8 @@
 *Рабочий конспект Rikordi, v5 — 19.12.2026. Замысел и решения — Rikordi; сводка и правки — Алиса Клемм.
 *Правило редакции v5: совмещение — база v4 (факты Rikordi 19.12: Omen 17 недоступен, Приложение Б «на будущее», флаг «mon 3 ГБ» закрыт) дословно; разжёвка — из v3; места разжёвки, где Omen фигурировал текущим хостом, согласованы с базой. Ни один пункт не потерян.*
 
+*Обновление 19.12 (20:22, слово Rikordi — «дополнять и править при необходимости»): гл. 9 написана и УТВЕРЖДЕНА (v1.1); Zabbix — 8.0 LTS из официального репозитория Zabbix (repo.zabbix.com; в main Debian — 7.0.22), БД мониторинга — на паре базы (MariaDB), PostgreSQL — упоминание при отдельных мощностях; ACME — отдельная дверь 9000 (`https://mon:9000/acme/`); файл главы — `kniga/09-chapter-monitoring.md` (переименован по вердикту п. 3). Файл плана остаётся v5 — правится на месте.*
+
 Источники: репозиторий `rikordi/lab-kniga` (сборка v11.9), главы 0–7, интерлюдия 5¾, мастер-контекст v30, карта портов 4.4–4.5, лист Р-2 этап 4 (`spravki/rol-refaktoring-4.md`). Всё, что помечено «флаг», — моё допущение сверх истины: требует вердикта.*
 
 **Что изменилось против v1 конспекта (19.12, слово Rikordi «появилась молекула на mon»):**
@@ -319,7 +321,7 @@ docker run --rm hello-world               # движок дышит и конт�
 cd ~/lab-kniga/ansible-lab
 ansible-galaxy collection install -r requirements.yml
 ```
-Пины — как в репо (ansible.posix, community.general, ansible.mysql, community.postgresql, community.crypto, community.zabbix). `ansible.mysql` — подтверждение resolving увидим на прогоне роли mariadb (этап 6).
+Пины — как в репо (ansible.posix, community.general, ansible.mysql, community.crypto, community.zabbix); `community.postgresql` из репо снята (вердикт Rikordi 19.12, 20:22: БД Zabbix — на паре MariaDB, PostgreSQL — упоминание при отдельных мощностях). `ansible.mysql` — подтверждение resolving увидим на прогоне роли mariadb (этап 6).
 
 ### 5.4. Git и конвейер
 - bare-репозиторий `/srv/git/vitrina.git` (владелец deploy), рабочая копия `~/lab-kniga`.
@@ -331,7 +333,7 @@ ansible-galaxy collection install -r requirements.yml
 ### 5.6. Первые прогоны
 ```bash
 ansible all -m ping                      # 7/7
-ansible-playbook playbooks/edge.yml --check   # docker (и заготовки dns/pki/zabbix) по mon
+ansible-playbook playbooks/edge.yml --check   # docker → dns → pki → zabbix → common по mon (dns/zabbix — боевые, гл. 9)
 ansible-playbook playbooks/site.yml --check   # вся карта, репетиция
 ```
 
@@ -374,7 +376,8 @@ ansible-playbook playbooks/site.yml --check   # вся карта, репети�
 | 4 | web | nginx + лог-формат conf.d, vitrina.conf, фавикон |
 | 5 | app | php-fpm пул, db.php из vault |
 | 6 | common | учётки, sudoers, рендер ruleset (в контейнере nft — файл на месте и валиден) |
-| 7–14 | dns, pki, redis, nfs, zabbix, deploy, backup, wordpress | смок-тесты (контейнер чистится, роль не падает) |
+| 7–14 | dns, zabbix, redis, nfs | полные прогоны (боевые, гл. 8–9; у zabbix molecule — агентный режим, серверный стек — учение на mon) |
+| — | pki, deploy, backup, wordpress | смок-тесты (контейнер чистится, роль не падает) |
 
 - `net-tune`, `fs-tune`, `docker` — **без молекулы** и это не пропуск, а честная граница: sysctl/udev в контейнере недоступны, а роль docker сама и есть среда (Р-2 этап 4).
 - Поведение пар (VIP, VRRP, переезд HAProxy) контейнер не проверяет в принципе — это учения №6 и №7 на живом парке (этап 8).
@@ -400,13 +403,13 @@ ansible-playbook playbooks/site.yml --check   # вся карта, репети�
 
 | Слой | Команда | Что даёт | Снапшот после |
 |---|---|---|---|
-| A | `playbooks/edge.yml` | mon: Docker (боевая) + заготовки dns/pki/zabbix | `stable-A` |
+| A | `playbooks/edge.yml` | mon: docker → dns → pki → zabbix → common (dns/zabbix — боевые, гл. 9; pki — заготовка, дверь ACME 9000) | `stable-A` |
 | B | `playbooks/web.yml` | web-пара: nginx → php-fpm → common (порядок по договору гл. 4) | `stable-B` |
 | B+ | push из интерлюдии 5¾ | первый деплой «сборка 2», заказы в журнале (гл. 5) | — |
 | C | `playbooks/data.yml` | db-пара: репликация, VIP `.20` (порядок выправлен: mariadb → vip → redis → nfs → common) | `stable-C` |
 | D | `playbooks/lb.yml` | lb-пара: vip (VI_LB) → lb (HAProxy 3.0) → common; web-двери уже сужены до lb (гл. 7) | `stable-D` |
 | E | гл. 8 | redis + nfs: stateless web, сессии и uploads | — |
-| F | гл. 9 | pki + zabbix: сертификаты и мониторинг | — |
+| F | гл. 9 | zabbix — мониторинг (гл. 9 написана и утверждена 19.12, v1.1); pki — сертификаты (после вердикта раздела 9.6–9.14) | — |
 | G | гл. 12–13 | deploy/backup: конвейер и резерв | — |
 
 Проверки слоёв — в концах глав: 5.9 (с витриной через lb после слоя D — прямые `.61/.62` больше не открываются, это исполнение договора гл. 4), 6.11, 7.13.
@@ -487,7 +490,7 @@ ansible-playbook playbooks/site.yml --check   # вся карта, репети�
 - [ ] база: реплика в `Seconds_Behind_Master = 0`; заказы через VIP db `.20`;
 - [ ] учения №6 и №7 пройдены по процедуре, не по импровизации;
 - [ ] stats lb на 8404 — только с ноутбука (гл. 7.13, проверка 5);
-- [ ] (после гл. 9) Zabbix видит 7 узлов, алерты доходят; сертификаты от step-ca живые;
+- [ ] (гл. 9 написана и утверждена 19.12, v1.1) Zabbix видит 7 узлов, алерты доходят; сертификаты от step-ca живые;
 - [ ] vault-ключ на mon, копия вне лабы, в git — только шифровка.
 
 ### Разжёвываем — как проверить каждый пункт
@@ -503,7 +506,7 @@ ansible-playbook playbooks/site.yml --check   # вся карта, репети�
 9. **База.** На db-02: `SHOW SLAVE STATUS\G` → `Seconds_Behind_Master: 0`; на витрине оформленный заказ виден через VIP `.20`.
 10. **Учения по процедуре.** Журнал учений: процедура, наблюдения, откат — записаны, не «мы по памяти».
 11. **stats на 8404.** С ноутбука: `http://10.10.20.41:8404/stats` — открывается; с любой другой машины кухни — молчит (карта портов 4.4–4.5).
-12. **Zabbix и PKI (после гл. 9).** Веб Zabbix: 7 узлов зелёные; на любом узле: `openssl s_client -connect localhost:443` — сертификат от step-ca, не просрочен.
+12. **Zabbix и PKI (после гл. 9).** Веб Zabbix: 7 узлов зелёные; на любом узле: `openssl s_client -connect localhost:443` — сертификат от step-ca, не просрочен. Морда Zabbix — по 80 с ноутбука до вшивания УЦ (вердикт Rikordi 19.12, п. 4); каталог ACME — отдельная дверь 9000 (`https://mon:9000/acme/`, вердикт 20:22).
 13. **Vault.** На mon: `ls -l ~/.vault-pass` — 600, владелец rikordi; флешка вне стенда; в git — только `vault.yml` в шифрованном виде (открывается только с ключом).
 
 ---
@@ -569,7 +572,7 @@ ansible-playbook playbooks/site.yml --check   # вся карта, репети�
 
 ## Приложение Г. Что ещё не готово — честно
 
-- Главы 8, 10–14 не написаны: слои E–G плана опираются на их будущий материал; роли `redis`, `nfs`, `pki`, `zabbix`, `backup`, `deploy`, `wordpress`, `dns` — заглушки со смок-тестами (заполнятся главами).
+- Главы 10–14 не написаны: слои F–G плана опираются на их будущий материал (гл. 9 написана и утверждена, сборка v11.14). Роли `dns`, `zabbix`, `redis`, `nfs` — боевые (гл. 8–9); `pki`, `backup`, `deploy`, `wordpress` — заготовки со смок-тестами (заполнятся главами).
 - Флаги: eth0 mon — `.11` (моё предложение, ждёт вердикта). Конспект переехал в `docs/` и версионируется (слово Rikordi 19.12, 01:19; ранее был вне git) — обновляется на каждой сборке.
 - Прогон молекулы и первый деплой — на mon, руками Rikordi (этапы 5–6).
 - Kubectl-конспект Rikordi (`spravki/kubernetes-instrukciya.md`) — отдельный материал, в план стенда не входит.

@@ -1,7 +1,10 @@
-# Конфиг сервера Zabbix — рендер роли zabbix (гл. 9)
-DBHost=localhost
-DBName=zabbix
-DBUser=zabbix
+# zabbix_server.conf — рендер роли zabbix (гл. 9). Руками не править.
+# БД мониторинга — пара базы (MariaDB), дверь та же, что у витрины — VIP .20
+# (вердикт Rikordi 19.12, 20:22: «БД — на боевых»).
+LogFile=/var/log/zabbix/zabbix_server.log
+DBHost={{ vip_db }}
+DBPort=3306
+DBName={{ zabbix_db_name }}
+DBUser={{ zabbix_db_user }}
 DBPassword={{ vault_zabbix_db }}
-ListenIP={{ zabbix_server_addr }}
-ListenPort=10051
+ListenIP=0.0.0.0

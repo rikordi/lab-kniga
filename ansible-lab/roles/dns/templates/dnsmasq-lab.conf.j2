@@ -1,5 +1,6 @@
-# Сплит-зона lab.home (гл. 9): наши имена — здесь, остальное — форвардинг наверх
-domain=lab.home
+# dnsmasq — рендер роли dns (гл. 9). Руками не править: источник — роль.
+domain={{ dns_zone }}
+local=/{{ dns_zone }}/
 listen-address={{ dns_listen_addr }}
 bind-interfaces
 no-resolv

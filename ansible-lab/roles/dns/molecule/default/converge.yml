@@ -1,8 +1,14 @@
 ---
-# molecule: применяем роль на чистую машину (гл. 3 расскажет о test-driven подходе)
+# molecule: роль dns на чистой машине (гл. 9)
 - name: Converge
   hosts: all
   become: true
   gather_facts: true
+  vars:
+    # molecule: значения для прогона; реальные — в инвентаре
+    dns_listen_addr: "0.0.0.0"
+    dns_upstream: "192.0.2.1"
+    dns_zone: "lab.home"
+    ansible_host: "10.10.20.10"
   roles:
     - role: dns

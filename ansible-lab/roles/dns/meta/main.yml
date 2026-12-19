@@ -2,7 +2,7 @@
 galaxy_info:
   role_name: dns
   author: Rikordi
-  description: "dnsmasq на mon: зона lab.home, имена из инвентаря — гл. 9"
+  description: "dnsmasq на mon: сплит-зона lab.home"
   license: MIT
   min_ansible_version: "2.16"
   platforms:

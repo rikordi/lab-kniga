@@ -1,2 +1,2 @@
-# UserParameter — Redis отвечает (гл. 9; пароль из vault, как в гл. 8)
-UserParameter=vitrina.redis.ping, redis-cli --no-auth-warning -a "{{ vault_redis_pass }}" ping 2>/dev/null
+# Гл. 8: жив ли Redis (через VIP .20). Пароль — из vault, файл 0640 root:zabbix.
+UserParameter=vitrina.redis.ping, redis-cli -h {{ vip_db }} -a "{{ vault_redis_pass }}" --no-auth-warning ping 2>/dev/null | grep -q PONG && echo 1 || echo 0

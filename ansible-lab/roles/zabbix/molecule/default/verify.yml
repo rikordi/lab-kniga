@@ -1,39 +1,58 @@
 ---
-# molecule: проверки следа роли (гл. 9)
+# molecule: проверки следа роли zabbix в агентном режиме
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Агент стоит
+    - name: Пакет агента установлен
+      ansible.builtin.package_facts:
+      register: pfacts
+
+    - name: "Пакет zabbix-agent2 — на месте"
       ansible.builtin.assert:
-        that: "ansible_facts.packages['zabbix-agent2'] is defined"
-        success_msg: "роль zabbix: агент на месте"
+        that: "'zabbix-agent2' in pfacts.packages"
+        success_msg: "роль zabbix: агент установлен — ок"
+        fail_msg: "роль zabbix: нет пакета zabbix-agent2"
 
-    - name: Агент смотрит на mon (Server из инвентаря-макета)
-      ansible.builtin.lineinfile:
-        path: /etc/zabbix/zabbix_agent2.conf
-        line: "Server={{ zabbix_server_addr }}"
-        state: present
-      check_mode: true
-      register: r_server
-      failed_when: r_server.changed
+    - name: Конфиг агента читает ключи
+      ansible.builtin.slurp:
+        src: /etc/zabbix/zabbix_agent2.conf
+      register: agent_conf
 
-    - name: Служба агента активна
-      ansible.builtin.systemd_service:
-        name: zabbix-agent2
-        state: started
+    - name: "Конфиг агента — Server и активный режим на mon"
+      ansible.builtin.assert:
+        that:
+          - "agent_conf.content | b64decode is search('Server=10\\.10\\.20\\.10')"
+          - "agent_conf.content | b64decode is search('ServerActive=10\\.10\\.20\\.10:10051')"
+        success_msg: "роль zabbix: агент говорит с mon — ок"
+        fail_msg: "роль zabbix: в конфиге нет адреса mon"
 
-    - name: Агент слушает 10050
-      ansible.builtin.command: ss -ltn
-      register: r_ss
-      changed_when: false
-      failed_when: "'10050' not in r_ss.stdout"
+    - name: Порт 10050 слушается
+      ansible.builtin.wait_for:
+        port: 10050
+        timeout: 5
 
-    - name: Серверный след у агента не появился (БД — только на mon)
+    - name: Серверный след не у агента
       ansible.builtin.stat:
         path: /etc/zabbix/zabbix_server.conf
-      register: r_server_conf
-      failed_when: r_server_conf.stat.exists
+      register: server_conf
+
+    - name: "Конфиг сервера отсутствует в агентном режиме"
+      ansible.builtin.assert:
+        that: "not server_conf.stat.exists"
+        success_msg: "роль zabbix: серверный стек не заехал на агент — ок"
+        fail_msg: "роль zabbix: на агентном узле появился zabbix_server.conf"
+
+    - name: Репозиторий Zabbix подключён
+      ansible.builtin.stat:
+        path: /etc/apt/sources.list.d/zabbix.sources
+      register: repo_file
+
+    - name: "Deb822-источник Zabbix — на месте"
+      ansible.builtin.assert:
+        that: "repo_file.stat.exists"
+        success_msg: "роль zabbix: официальный репозиторий подключён — ок"
+        fail_msg: "роль zabbix: нет /etc/apt/sources.list.d/zabbix.sources"
 
 # molecule: наполняется в главе роли — «роль без теста — гипотеза».

@@ -1,11 +1,16 @@
 ---
-# molecule: применяем роль в агентном режиме (гл. 3 расскажет о test-driven подходе).
-# Серверный стек (БД, импорт схемы) — учением на mon: в контейнере не граница молекулы.
+# molecule: агентный режим роли zabbix (гл. 9). Серверный стек — учением на mon.
 - name: Converge
   hosts: all
   become: true
   gather_facts: true
   vars:
+    # molecule: значения для прогона; реальные — в инвентаре и vault
     zabbix_mode: agent
+    zabbix_server_addr: "10.10.20.10"
+    zabbix_repo_url: "https://repo.zabbix.com/zabbix/8.0/release/debian"
+    vault_zabbix_mon: "mol-pass"      # боевой — в group_vars/db/vault.yml
+    vault_redis_pass: "mol-pass"      # боевой — в group_vars/all/vault.yml
+    vip_db: "10.10.20.20"
   roles:
     - role: zabbix

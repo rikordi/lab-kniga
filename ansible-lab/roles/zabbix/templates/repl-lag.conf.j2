@@ -1,2 +1,3 @@
-# UserParameter — отставание реплики (гл. 9; фонарь гл. 6: Seconds_Behind_Master)
-UserParameter=vitrina.repl.lag, MYSQL_PWD="{{ vault_zabbix_mon }}" /usr/bin/mariadb -N -u zabbixmon -e "SHOW REPLICA STATUS\G" | awk '/Seconds_Behind_Master/ {print $2}'
+# Фонарь гл. 6: отставание реплики в секундах. Читает пользователь наблюдения
+# zabbixmon — REPLICATION SLAVE ADMIN, никаких ключей от данных витрины.
+UserParameter=vitrina.repl.lag, mariadb -N -u zabbixmon -p"{{ vault_zabbix_mon }}" -e "SHOW REPLICA STATUS\\G" | sed -n "s/.*Seconds_Behind_Master: //p"

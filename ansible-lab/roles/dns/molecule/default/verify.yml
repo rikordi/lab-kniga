@@ -1,42 +1,58 @@
 ---
-# molecule: проверки следа роли (гл. 9)
+# molecule: проверки следа роли dns
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Служба dnsmasq — работает после перезапуска
+    - name: Пакет dnsmasq установлен
+      ansible.builtin.package_facts:
+      register: pfacts
+
+    - name: "Пакет dnsmasq — на месте"
       ansible.builtin.assert:
-        that: "ansible_facts.packages['dnsmasq'] is defined"
-        success_msg: "роль dns: dnsmasq на месте"
+        that: "'dnsmasq' in pfacts.packages"
+        success_msg: "роль dns: dnsmasq установлен — ок"
+        fail_msg: "роль dns: нет пакета dnsmasq"
 
-    - name: Конфиг на месте — сплит-зона lab.home
-      ansible.builtin.lineinfile:
-        path: /etc/dnsmasq.d/00-lab.conf
-        line: "domain=lab.home"
-        state: present
-      check_mode: true
-      register: r_conf
-      failed_when: r_conf.changed
+    - name: Конфиг читается
+      ansible.builtin.slurp:
+        src: /etc/dnsmasq.d/lab.conf
+      register: dnsmasq_conf
 
-    - name: Имена контура отрендерены из инвентаря
-      ansible.builtin.lineinfile:
-        path: /etc/dnsmasq.d/hosts.lab
-        line: "{{ hostvars[groups['web'][0]]['ansible_host'] }}    web-01.lab.home"
-        state: present
-      check_mode: true
-      register: r_hosts
-      failed_when: r_hosts.changed
+    - name: "Сплит-резолв — зона lab.home объявлена"
+      ansible.builtin.assert:
+        that: "dnsmasq_conf.content | b64decode is search('domain=lab.home')"
+        success_msg: "роль dns: зона lab.home — ок"
+        fail_msg: "роль dns: в конфиге нет зоны lab.home"
 
-    - name: Служба dnsmasq активна
+    - name: Имена из инвентаря — на месте
+      ansible.builtin.slurp:
+        src: /etc/dnsmasq.d/hosts.lab
+      register: hosts_lab
+
+    - name: "Хост-файл содержит узел контура"
+      ansible.builtin.assert:
+        that: "hosts_lab.content | b64decode is search('mon.lab.home')"
+        success_msg: "роль dns: имена из инвентаря — ок"
+        fail_msg: "роль dns: hosts.lab не содержит имена контура"
+
+    - name: Служба dnsmasq — работает
       ansible.builtin.systemd_service:
         name: dnsmasq
-        state: started
+      register: dnsmasq_svc
 
-    - name: Служба dnsmasq — слушает 53
-      ansible.builtin.command: ss -lntup
-      register: r_ss
-      changed_when: false
-      failed_when: "':53 ' not in r_ss.stdout"
+    - name: "Служба dnsmasq — работает и живёт после ребута"
+      ansible.builtin.assert:
+        that:
+          - "dnsmasq_svc.status.ActiveState == 'active'"
+          - "dnsmasq_svc.status.UnitFileState == 'enabled'"
+        success_msg: "роль dns: служба — ок"
+        fail_msg: "роль dns: служба dnsmasq не активна или не в автозапуске"
 
-# molecule: резолвинг с реальных узлов — учением на стенде (гл. 9, проверки главы).
+    - name: Порт 53 слушается
+      ansible.builtin.wait_for:
+        port: 53
+        timeout: 5
+
+# molecule: наполняется в главе роли — «роль без теста — гипотеза».

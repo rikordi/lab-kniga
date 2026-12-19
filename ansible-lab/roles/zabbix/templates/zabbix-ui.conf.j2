@@ -1,20 +1,20 @@
-# Морда Zabbix — nginx на mon (гл. 9). Пока по 80 с ноутбука; 443 — замок из 9.6+
+# Морда Zabbix — рендер роли zabbix (гл. 9). Руками не править.
+# По 80 с ноутбука до вшивания УЦ (вердикт Rikordi 19.12, п. 4); 443 — после
+# (замок сертификатов, раздел 9.6+).
 server {
     listen 80;
-    server_name mon.lab.home;
-    root {{ zabbix_ui_root }};
-    index index.php;
+    server_name _;
 
-    location / {
-        try_files $uri $uri/ =404;
-    }
+    root {{ zabbix_ui_effective }};
+    index index.php;
 
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_read_timeout 300;
     }
 
-    location ~ /\.ht {
+    location ~ /\.(?!well-known) {
         deny all;
     }
 }
