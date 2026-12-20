@@ -7,6 +7,10 @@ server {
 
     access_log /var/log/nginx/vitrina-access.log main;
 
+    limit_req zone=vitrina burst={{ web_limits.burst }} nodelay;
+    limit_req_dry_run {{ 'on' if web_limits.dry_run else 'off' }};   # примерка по умолчанию (гл. 10.7)
+    limit_req_status {{ web_limits.status }};   # 429, а не дефолт 503: «торопишься», а не «сломался»
+
     location = /favicon.ico {
         access_log off;        # иконка — мелочь, а не инцидент
         log_not_found off;     # нет иконки — не инцидент

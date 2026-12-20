@@ -1,0 +1,5 @@
+{{ ansible_managed }}
+# Зона лимитов витрины (гл. 10.7): счётчик по клиентскому IP, в памяти nginx.
+# Применение зоны — в vitrina.conf (server); dry_run — примерка без отрезки.
+limit_req_zone $binary_remote_addr zone=vitrina:1m rate={{ web_limits.rate }};
+limit_conn_zone $binary_remote_addr zone=vitrina_conn:1m;

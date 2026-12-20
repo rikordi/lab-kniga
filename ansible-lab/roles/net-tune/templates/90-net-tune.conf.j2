@@ -1,0 +1,6 @@
+{{ ansible_managed }}
+# Роль net-tune (гл. 10): сквозные сетевые параметры парка.
+# Правится только ролью; ручные правки переживут до следующего прогона плейбука.
+{% for item in net_tune_sysctl | dict2items %}
+{{ item.key }} = {{ item.value }}
+{% endfor %}

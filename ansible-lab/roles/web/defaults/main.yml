@@ -6,3 +6,14 @@ web_fw_ports:
   - { port: 80,  proto: tcp, from: "172.30.10.52" }
   - { port: 443, proto: tcp, from: "172.30.10.51" }   # замок приедет в гл. 9
   - { port: 443, proto: tcp, from: "172.30.10.52" }
+
+# Гл. 10: лимиты у двери витрины (правило п. 7: лимиты сервиса — в роли web,
+# сквозные сетевые очереди — в net-tune). dry_run=true — примерка: отказы не
+# происходят, только строки «limiting request» в логе; перевод в боевой режим —
+# флаг в group_vars/web.yml после замера (гл. 10.7).
+web_limits:
+  rate: "10r/s"
+  burst: 20
+  nodelay: true
+  dry_run: true
+  status: 429

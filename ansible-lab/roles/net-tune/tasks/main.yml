@@ -1,18 +1,18 @@
 ---
-# Прошивка №1: базовые сетевые профили — без глубины (полный разбор — гл. 10)
-- name: Очередь подключений — somaxconn
-  ansible.posix.sysctl:
-    name: net.core.somaxconn
-    value: "1024"
-    sysctl_set: true
-    reload: true
+# Гл. 10: переработка прошивки №1 — состояние в файле, а не в памяти и не в /etc/sysctl.conf
+- name: Файл декларации — 90-net-tune.conf
+  ansible.builtin.template:
+    src: 90-net-tune.conf.j2
+    dest: "{{ net_tune_conf_file }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Перечитать sysctl
 
-- name: Базовые буферы TCP
-  ansible.posix.sysctl:
-    name: "{{ item.name }}"
-    value: "{{ item.value }}"
-    sysctl_set: true
-    reload: true
-  loop:
-    - { name: net.core.rmem_max, value: "16777216" }
-    - { name: net.core.wmem_max, value: "16777216" }
+- name: Прошивка №1 в /etc/sysctl.conf — долой (миграция в файл)
+  ansible.builtin.lineinfile:
+    path: /etc/sysctl.conf
+    regexp: "^\\s*#?\\s*{{ item | regex_escape }}\\s*="
+    state: absent
+  loop: "{{ net_tune_sysctl | dict2items | map(attribute='key') | list }}"
+  notify: Перечитать sysctl

@@ -2,7 +2,7 @@
 galaxy_info:
   role_name: net_tune
   author: Rikordi
-  description: "базовые профили сети: somaxconn, буферы TCP"
+  description: "сквозные сетевые параметры: somaxconn, буферы TCP — декларацией в /etc/sysctl.d"
   license: MIT
   min_ansible_version: "2.16"
   platforms:

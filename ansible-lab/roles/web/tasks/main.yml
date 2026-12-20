@@ -17,6 +17,15 @@
     mode: "0644"
   notify: Перезагрузить nginx
 
+- name: Лимиты витрины — зона в conf.d (гл. 10)
+  ansible.builtin.template:
+    src: 10-lab-limits.conf.j2
+    dest: /etc/nginx/conf.d/10-lab-limits.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Перезагрузить nginx
+
 - name: Сайт витрины — шаблон
   ansible.builtin.template:
     src: vitrina.conf.j2
