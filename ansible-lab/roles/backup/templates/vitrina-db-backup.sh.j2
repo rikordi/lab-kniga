@@ -1,0 +1,20 @@
+#!/bin/bash
+# vitrina-db-backup — логический дамп пары MariaDB (гл. 13).
+# Запускается на РЕПЛИКЕ (db-02) таймером: снимок не мешает записи первичного.
+# --single-transaction — согласованный снимок InnoDB без LOCK TABLES;
+# --all-databases — витрина и база мониторинга «на боевых мощностях» (вердикт 19.12).
+# Ротация: старше {{ backup_keep_days }} суток — вон; контрольная сумма рядом.
+SET=$(date +%Y%m%d-%H%M)
+OUT={{ backup_dir }}
+F="$OUT/vitrina-db-$SET.sql.gz"
+if mysqldump --single-transaction --all-databases | gzip > "$F"; then
+    chmod 0640 "$F" && chgrp deploy "$F"
+    sha256sum "$F" > "$F.sha256"
+    chmod 0640 "$F.sha256" && chgrp deploy "$F.sha256"
+    echo "OK: $F"
+    find "$OUT" -name 'vitrina-db-*.sql.gz*' -mtime +{{ backup_keep_days }} -delete
+else
+    rm -f "$F" "$F.sha256"
+    echo "СБОЙ: дамп не состоялся" >&2
+    exit 1
+fi

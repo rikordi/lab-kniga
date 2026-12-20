@@ -5,3 +5,6 @@ docker_users:
 
 # Мониторинг — сервер Zabbix живёт здесь (гл. 9)
 zabbix_mode: server
+
+# Бэкапы — копия дампов вне пары: mon тянет (pull) с реплики (гл. 13)
+backup_mode: pull

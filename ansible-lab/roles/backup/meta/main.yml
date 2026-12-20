@@ -2,7 +2,7 @@
 galaxy_info:
   role_name: backup
   author: Rikordi
-  description: "бэкапы по правилу 3-2-1 и проверка восстановления"
+  description: "боевая (гл. 13): дамп пары с реплики, ротация 7 дней, pull-копия на mon, метрика возраста"
   license: MIT
   min_ansible_version: "2.16"
   platforms:

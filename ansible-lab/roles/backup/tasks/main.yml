@@ -1,5 +1,93 @@
 ---
-# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
-- name: Заготовка роли backup
-  ansible.builtin.debug:
-    msg: "Роль backup — заготовка, наполнение в своей главе"
+# Роль backup (гл. 13): первый предохранитель — дамп с реплики, копия — pull с mon.
+# Границы (п. 7): дампы и их расписание здесь; права на файлы — под дверь pull;
+# метрика возраста — агентский UserParameter этой же роли (свой стол — своя конфигурация).
+- name: Пакет rsync (транспорт копии)
+  ansible.builtin.apt:
+    name: rsync
+    state: present
+
+- name: Каталог сейфа — дампы читает только дверь pull
+  ansible.builtin.file:
+    path: "{{ backup_dir }}"
+    state: directory
+    owner: root
+    group: deploy
+    mode: "0750"
+  when: backup_mode == 'replica'
+
+- name: Скрипт дампа — декларация из файлов роли
+  ansible.builtin.template:
+    src: vitrina-db-backup.sh.j2
+    dest: /usr/local/bin/vitrina-db-backup
+    owner: root
+    group: root
+    mode: "0755"
+  when: backup_mode == 'replica'
+
+- name: Юнит дампа — раз в сутки на реплике
+  ansible.builtin.template:
+    src: vitrina-db-backup.service.j2
+    dest: /etc/systemd/system/vitrina-db-backup.service
+    owner: root
+    group: root
+    mode: "0644"
+  when: backup_mode == 'replica'
+  notify: Перезачитать systemd
+
+- name: Таймер дампа
+  ansible.builtin.template:
+    src: vitrina-db-backup.timer.j2
+    dest: /etc/systemd/system/vitrina-db-backup.timer
+    owner: root
+    group: root
+    mode: "0644"
+  when: backup_mode == 'replica'
+  notify: Включить таймер дампа
+
+- name: Дверь pull — ключ deploy на db-узлах (rsync от mon)
+  ansible.posix.authorized_key:
+    user: deploy
+    state: present
+    manage_dir: true
+    key: "{{ lookup('file', '/home/deploy/.ssh/id_ed25519.pub') }}"
+  when: backup_mode == 'replica'
+
+- name: Каталог копии на mon
+  ansible.builtin.file:
+    path: "{{ backup_dir }}/vitrina"
+    state: directory
+    owner: deploy
+    group: deploy
+    mode: "0700"
+  when: backup_mode == 'pull'
+
+- name: Юнит pull — копия вне пары
+  ansible.builtin.template:
+    src: vitrina-backup-pull.service.j2
+    dest: /etc/systemd/system/vitrina-backup-pull.service
+    owner: root
+    group: root
+    mode: "0644"
+  when: backup_mode == 'pull'
+  notify: Перезачитать systemd
+
+- name: Таймер pull
+  ansible.builtin.template:
+    src: vitrina-backup-pull.timer.j2
+    dest: /etc/systemd/system/vitrina-backup-pull.timer
+    owner: root
+    group: root
+    mode: "0644"
+  when: backup_mode == 'pull'
+  notify: Включить таймер pull
+
+- name: Метрика возраста дампа — агентский UserParameter (свой стол — своя конфигурация)
+  ansible.builtin.template:
+    src: vitrina-backup.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.d/vitrina-backup.conf
+    owner: root
+    group: root
+    mode: "0644"
+  when: backup_mode == 'replica'
+  notify: Перезачитать zabbix-агент

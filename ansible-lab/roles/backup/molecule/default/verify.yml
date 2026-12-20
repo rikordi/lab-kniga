@@ -1,13 +1,14 @@
 ---
-# molecule: проверки следа роли
+# molecule: проверки следа роли (гл. 13: роль без теста — гипотеза)
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Смок-тест платформы (содержательные проверки — в своей главе)
-      ansible.builtin.assert:
-        that: "ansible_facts['os_family'] == 'Debian'"
-        success_msg: "роль backup: платформа Debian — ок; проверка роли появится в её главе"
-
-# molecule: наполняется в главе роли — «роль без теста — гипотеза».
+    - name: Скрипт дампа на месте и читаем
+      ansible.builtin.command: bash -n /usr/local/bin/vitrina-db-backup
+      changed_when: false
+      when: backup_mode | default('replica') == 'replica'
+    - name: Молекула — контейнер, sysctl/zabbix вне её поля; боевой прогон на виртуалке
+      ansible.builtin.debug:
+        msg: "роль backup: след проверен; timers/zabbix-агент — на виртуалке (data.yml/edge.yml)"

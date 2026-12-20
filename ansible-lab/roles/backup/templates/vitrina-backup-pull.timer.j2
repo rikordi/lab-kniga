@@ -1,0 +1,9 @@
+[Unit]
+Description=Копия дампов вне пары — расписание (гл. 13)
+
+[Timer]
+OnCalendar={{ backup_pull_at }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target

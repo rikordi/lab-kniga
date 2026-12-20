@@ -6,6 +6,7 @@
       - php-json
       - php-mysql        # глава 6: витрина пишет в базу
       - php8.4-redis     # глава 8: сессии в Redis и кэш чтения (6.2.0 из репо Debian 13)
+      - php8.4-opcache   # глава 12: пин revalidate_freq в пуле — без пакета настройка мертва
     state: present
 
 - name: Пул vitrina — шаблон

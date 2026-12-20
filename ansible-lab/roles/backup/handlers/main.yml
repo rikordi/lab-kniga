@@ -1,1 +1,23 @@
 ---
+- name: Перезачитать systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+
+- name: Включить таймер дампа
+  ansible.builtin.systemd_service:
+    name: vitrina-db-backup.timer
+    state: started
+    enabled: true
+    daemon_reload: true
+
+- name: Включить таймер pull
+  ansible.builtin.systemd_service:
+    name: vitrina-backup-pull.timer
+    state: started
+    enabled: true
+    daemon_reload: true
+
+- name: Перезачитать zabbix-агент
+  ansible.builtin.systemd_service:
+    name: zabbix-agent2.service
+    state: restarted

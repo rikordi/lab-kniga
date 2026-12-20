@@ -1,0 +1,2 @@
+# Метрика возраста дампа (гл. 13): секунд с последнего дампа; -1 — дампов нет.
+UserParameter=vitrina.backup.age,sh -c 'f=$(ls -1t {{ backup_dir }}/vitrina-db-*.sql.gz 2>/dev/null | head -1); [ -n "$f" ] && echo $(( $(date +%s) - $(stat -c %Y "$f") )) || echo -1'

@@ -1,3 +1,10 @@
 ---
-# Гл. 13: бэкапы (restic) — по ssh 22 из базового профиля; своих портов нет
+# Роль backup — боевая (гл. 13): дамп пары + копия вне пары (pull с mon)
+backup_mode: replica                 # replica — db-пара (дамп); pull — mon (копия)
+backup_dir: /srv/backups             # на db-реплике; на mon — /srv/backups/vitrina
+backup_keep_days: 7                  # ротация: старше — вон (учение №11 сверяет)
+backup_at: "*-*-* 04:00:00"          # дамп на реплике: ночь, до витринного дня
+backup_pull_at: "*-*-* 05:00:00"     # pull на mon: час после дампа
+backup_pull_src: deploy@db-02.lab.home:/srv/backups/
+# Порт-декларация по карте 4.4: новых дверей нет — 22 от mon уже в fw_base
 backup_fw_ports: []

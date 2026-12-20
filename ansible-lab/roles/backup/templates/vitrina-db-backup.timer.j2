@@ -1,0 +1,9 @@
+[Unit]
+Description=Дамп пары MariaDB — расписание (гл. 13)
+
+[Timer]
+OnCalendar={{ backup_at }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target

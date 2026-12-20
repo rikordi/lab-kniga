@@ -1,0 +1,8 @@
+[Unit]
+Description=Копия дампов вне пары — pull на mon (гл. 13)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+ExecStart=/usr/bin/rsync -a --delete {{ backup_pull_src }} {{ backup_dir }}/vitrina/
