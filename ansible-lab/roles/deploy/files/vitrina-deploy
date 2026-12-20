@@ -3,7 +3,7 @@
 # Мастер-копия; на mon живёт в /usr/local/bin/vitrina-deploy, владелец deploy.
 # Вызывается из hooks/post-receive (по push) или руками (после пересборки узла).
 # v2 (гл. 8): -x — код не пересекает границы файловых систем; uploads — отдельная
-# шара (устав п. 10), rsync --delete без -x вычистил бы её при первом push.
+# шара (правило п. 10), rsync --delete без -x вычистил бы её при первом push.
 REV="${1:-HEAD}"
 STAGE=/srv/git/vitrina-stage
 mkdir -p "$STAGE"                           # первый прогон: staging ещё не создан

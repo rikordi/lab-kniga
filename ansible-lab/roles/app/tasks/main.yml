@@ -56,7 +56,7 @@
     name: nfs-common
     state: present
 
-- name: Шара состояния — через VIP db-пары (устав п. 10, гл. 8)
+- name: Шара состояния — через VIP db-пары (правило п. 10, гл. 8)
   ansible.posix.mount:
     src: "{{ vip_db }}:/srv/vitrina"
     path: /var/www/vitrina/uploads

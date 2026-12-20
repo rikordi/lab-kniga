@@ -6,7 +6,7 @@
       - sudo
     state: present
 
-- name: Пользователи — декларативный список (устав п. 14)
+- name: Пользователи — декларативный список (правило п. 14)
   ansible.builtin.user:
     name: "{{ item.name }}"
     comment: "{{ item.comment | default('') }}"

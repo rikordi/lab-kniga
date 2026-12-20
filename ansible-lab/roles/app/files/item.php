@@ -23,7 +23,7 @@ try {
         $row = json_decode($hit, true);
     }
 } catch (RedisException $e) {
-    // Кэш умирает — витрина не умирает (устав п. 5): читаем из базы напрямую
+    // Кэш умирает — витрина не умирает (правило п. 5): читаем из базы напрямую
     $db = new PDO($cfg['dsn'], $cfg['user'], $cfg['pass'],
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
          PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
