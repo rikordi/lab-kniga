@@ -1,15 +1,15 @@
 # Карта архива — 19.12
 
-> Пара истины: **master_kontekst v40 ↔ kniga_struktura v24**. Прежние пары v39/v23, v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v41 ↔ kniga_struktura v25**. Прежние пары v40/v24, v39/v23, v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
 | kniga/ | пролог (`prolog.md`, v2.2), toc, главы 0–9 (гл. 9 — файл `09-chapter-monitoring.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v40, struktura v24, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
+| docs/ | master v41, struktura v25, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
 | progon/ | prohod-0-1 … prohod-9 (8 листов) | слово Rikordi 19.12: листы прохода переехали из spravki/ |
 | spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi; rol-refaktoring-3/4.md и stil-prohoda.md списаны (19.12, ~22:30) |
 | ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые 11: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix; заготовки: pki, wordpress, backup, deploy |
-| archive/ | master v33, struktura v17, master v32, struktura v16, master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v33/v17 сменена вердиктом Rikordi 19.12 (20:22 — сборка v11.14); v32/v16 — истина набора v11.12, переехала при сборке v11.14; пара v31/v15 сменена 19.12 (сборка v11.12); v26/v11 восстановлены по решению Rikordi; точка отсчёта 17.12 |
+| archive/ | master v40, struktura v24, master v39, struktura v23, master v38, struktura v22, master v37, struktura v21, master v36, struktura v20, master v35, struktura v19, master v34, struktura v18, master v33, struktura v17, master v32, struktura v16, master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v40/v24 сменена словом Rikordi 19.12 (23:01 — сборка v11.21); пара v39/v23 сменена словом Rikordi 19.12 (22:41 — сборка v11.20); пара v38/v22 сменена словом Rikordi 19.12 (22:31 — сборка v11.19); пара v37/v21 сменена словом Rikordi 19.12 (22:11 — сборка v11.18); пара v36/v20 сменена словом Rikordi 19.12 (21:37 — сборка v11.17); пара v35/v19 сменена словом Rikordi 19.12 (21:18 — сборка v11.16); пара v34/v18 сменена словом Rikordi 19.12 (20:53 — сборка v11.15); пара v33/v17 сменена вердиктом Rikordi 19.12 (20:22 — сборка v11.14); v32/v16 — истина набора v11.12, переехала при сборке v11.14; пара v31/v15 сменена 19.12 (сборка v11.12); v26/v11 восстановлены по решению Rikordi; точка отсчёта 17.12 |
 
 ## Пометки
 
@@ -22,4 +22,5 @@
 - Глава 8 утверждена 19.12: сессии — Redis через VIP, кэш карточек, NFSv4-шара, конвейер v2 (`rsync -x`); пролог v2.2 — «сессии — Redis» (пересмотр первоначального плана, слово Rikordi 19.12).
 - Глава 9 утверждена словом Rikordi 19.12 (20:22), v1.1: Zabbix 8.0 LTS из официального репозитория Zabbix (repo.zabbix.com; Deb822 + ключ), БД мониторинга — на боевых мощностях (пара MariaDB, схема `zabbix` реплицируется GTID; PostgreSQL — упоминание при отдельных мощностях), ACME — отдельная дверь 9000, морда по 80 до УЦ, файл главы — `09-chapter-monitoring.md` (везде, включая план v5). Роли `dns`/`zabbix` — боевые.
 - Режим docs (слово Rikordi 19.12, 01:19): karta-arkhiva и план стенда живут в `docs/` и версионируются; просмотр и обновление — на каждой сборке.
+- Батч 4 этапа Р-3 вшит (v11.21, слово Rikordi 19.12 23:01): гл. 7 v1.1 (+27%), гл. 8 v1.3 (+27%), гл. 9 v1.2 (+27%); очередь — батч 5 (8¾).
 - Что ожидает глав: гл. 10–14; kvm-ответвление (вариант А или Б — вердикт Rikordi); включение DNS как resolver на узлах — следующий проход.
