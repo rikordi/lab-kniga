@@ -1,0 +1,7 @@
+#!/bin/bash
+# post-receive — деплой по push (правило п. 10; интерлюдия 5¾, роль deploy — гл. 12).
+while read oldrev newrev refname; do
+    if [ "$refname" = "refs/heads/main" ]; then
+        /usr/local/bin/vitrina-deploy "$newrev"
+    fi
+done

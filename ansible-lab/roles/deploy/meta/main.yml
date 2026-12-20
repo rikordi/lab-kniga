@@ -2,7 +2,7 @@
 galaxy_info:
   role_name: deploy
   author: Rikordi
-  description: "конвейер витрины живёт в files/vitrina-deploy; роль ждёт главу 12"
+  description: "боевая (гл. 12): конвейер из git — bare, hook, health-проверка, автодовоз"
   license: MIT
   min_ansible_version: "2.16"
   platforms:

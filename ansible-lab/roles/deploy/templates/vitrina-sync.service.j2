@@ -1,0 +1,8 @@
+[Unit]
+Description=Автодовоз кода витрины (конвейер, гл. 12)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+ExecStart=/usr/local/bin/vitrina-deploy

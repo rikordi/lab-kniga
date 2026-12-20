@@ -1,13 +1,20 @@
 ---
-# molecule: проверки следа роли
+# molecule: проверки следа роли (гл. 12: роль без теста — гипотеза)
 - name: Verify
   hosts: all
   become: true
   gather_facts: true
   tasks:
-    - name: Смок-тест платформы (содержательные проверки — в своей главе)
+    - name: Файл конвейера на месте и исполняем
+      ansible.builtin.stat:
+        path: /usr/local/bin/vitrina-deploy
+      register: dpl
+    - name: Синтаксис конвейера читаем (bash -n)
+      ansible.builtin.command: bash -n /usr/local/bin/vitrina-deploy
+      changed_when: false
+    - name: Двери конвейера в файле — проверка ssh-двери в docker упирается в изоляцию сети
       ansible.builtin.assert:
-        that: "ansible_facts['os_family'] == 'Debian'"
-        success_msg: "роль deploy: платформа Debian — ок; проверка роли появится в её главе"
-
-# molecule: наполняется в главе роли — «роль без теста — гипотеза».
+        that:
+          - dpl.stat.exists
+          - dpl.stat.executable | bool
+        success_msg: "роль deploy: след на месте; ssh-путь проверяется на виртуалке (edge.yml)"

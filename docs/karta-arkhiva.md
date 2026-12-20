@@ -1,15 +1,15 @@
 # Карта архива — 20.12
 
-> Пара истины: **master_kontekst v44 ↔ kniga_struktura v28**. Прежние пары v43/v27, v42/v26, v41/v25, v40/v24, v39/v23, v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v45 ↔ kniga_struktura v29**. Прежние пары v44/v28, v43/v27, v42/v26, v41/v25, v40/v24, v39/v23, v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
-| kniga/ | пролог (`prolog.md`, v2.3), toc, главы 0–11 (гл. 9 — `09-chapter-monitoring.md`; 8¾ — `08.75-chapter-kvm.md`; гл. 10 — `10-chapter-network.md`; гл. 11 — `11-chapter-storage.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v44, struktura v28, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
+| kniga/ | пролог (`prolog.md`, v2.3), toc, главы 0–12 (гл. 9 — `09-chapter-monitoring.md`; 8¾ — `08.75-chapter-kvm.md`; гл. 10 — `10-chapter-network.md`; гл. 11 — `11-chapter-storage.md`; гл. 12 — `12-chapter-cicd.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
+| docs/ | master v45, struktura v29, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
 | progon/ | prohod-0-1 … prohod-9 (8 листов) | слово Rikordi 19.12: листы прохода переехали из spravki/ |
 | spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi; rol-refaktoring-3/4.md и stil-prohoda.md списаны (19.12, ~22:30) |
-| ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые 13: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix + сквозные net-tune (гл. 10), fs-tune (гл. 11); заготовки: pki, wordpress, backup, deploy |
-| archive/ | master v43, struktura v27, master v42, struktura v26, master v41, struktura v25, master v40, struktura v24, master v39, struktura v23, master v38, struktura v22, master v37, struktura v21, master v36, struktura v20, master v35, struktura v19, master v34, struktura v18, master v33, struktura v17, master v32, struktura v16, master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v41/v25 сменена словом Rikordi 20.12 (20:52 — сборка v11.22); пара v40/v24 сменена словом Rikordi 19.12 (23:01 — сборка v11.21); пара v39/v23 сменена словом Rikordi 19.12 (22:41 — сборка v11.20); пара v38/v22 сменена словом Rikordi 19.12 (22:31 — сборка v11.19); пара v37/v21 сменена словом Rikordi 19.12 (22:11 — сборка v11.18); пара v36/v20 сменена словом Rikordi 19.12 (21:37 — сборка v11.17); пара v35/v19 сменена словом Rikordi 19.12 (21:18 — сборка v11.16); пара v34/v18 сменена словом Rikordi 19.12 (20:53 — сборка v11.15); пара v33/v17 сменена вердиктом Rikordi 19.12 (20:22 — сборка v11.14); v32/v16 — истина набора v11.12, переехала при сборке v11.14; пара v31/v15 сменена 19.12 (сборка v11.12); v26/v11 восстановлены по решению Rikordi; точка отсчёта 17.12 |
+| ansible-lab/ | инвентарь, плейбуки, 17 ролей | боевые 14: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix, deploy (гл. 12) + сквозные net-tune (гл. 10), fs-tune (гл. 11); заготовки: pki, wordpress, backup |
+| archive/ | master v44, struktura v28, master v43, struktura v27, master v42, struktura v26, master v41, struktura v25, master v40, struktura v24, master v39, struktura v23, master v38, struktura v22, master v37, struktura v21, master v36, struktura v20, master v35, struktura v19, master v34, struktura v18, master v33, struktura v17, master v32, struktura v16, master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v41/v25 сменена словом Rikordi 20.12 (20:52 — сборка v11.22); пара v40/v24 сменена словом Rikordi 19.12 (23:01 — сборка v11.21); пара v39/v23 сменена словом Rikordi 19.12 (22:41 — сборка v11.20); пара v38/v22 сменена словом Rikordi 19.12 (22:31 — сборка v11.19); пара v37/v21 сменена словом Rikordi 19.12 (22:11 — сборка v11.18); пара v36/v20 сменена словом Rikordi 19.12 (21:37 — сборка v11.17); пара v35/v19 сменена словом Rikordi 19.12 (21:18 — сборка v11.16); пара v34/v18 сменена словом Rikordi 19.12 (20:53 — сборка v11.15); пара v33/v17 сменена вердиктом Rikordi 19.12 (20:22 — сборка v11.14); v32/v16 — истина набора v11.12, переехала при сборке v11.14; пара v31/v15 сменена 19.12 (сборка v11.12); v26/v11 восстановлены по решению Rikordi; точка отсчёта 17.12 |
 
 ## Пометки
 
@@ -31,4 +31,12 @@
   исправлен (бэкапы — гл. 13); очередь — главы 11–14. Гит: пуша v11.22 в репо нет
   (main = v11.21 + git-osnovy) — сборка на моей v11.22, сверить после пуша Rikordi.
 - Батч 5 этапа Р-3 вшит (v11.22, слово Rikordi 20.12 20:52): 8¾ v1.2 (+39%); вердикт по 8¾ получен; термин «устав» → «правила» на всём живом наборе; справки git-osnovy (переработка Rikordi) и cheklist-klon-boot вычитаны; этап Р-3 по написанным главам завершён.
-- Что ожидает глав: гл. 10–14; kvm-ответвление (вариант А или Б — вердикт Rikordi); включение DNS как resolver на узлах — следующий проход.
+- Сборка v11.24 (слово Rikordi 22:23): гит принят (пуш v11.23); учение №8 утверждено
+  и вшито в 10.4; гл. 10 → v1.1 (повторный прогон, 6 правок); гл. 11 написана v1.0,
+  роль fs-tune — боевая; пара v43/v27 — в archive/.
+- Сборка v11.25 (слово Rikordi 22:45): гит принят (пуш v11.24, 0 расхождений сверх
+  вычитки linux-osnovy); учение №9 утверждено; гл. 3 → v1.8 (формулировка планировщика);
+  гл. 11 → v1.1 (повторный прогон, 7 правок); гл. 12 «CI/CD из git» написана v1.0 —
+  роль deploy боевая (конвейер v3 с health-проверкой, автодовоз — таймер 10 мин);
+  пара v44/v28 — в archive/. Очередь: главы 13–14.
+- Что ожидает глав: гл. 13–14; kvm-ответвление (раскат роли — отдельное слово); включение DNS как resolver на узлах — следующий проход.

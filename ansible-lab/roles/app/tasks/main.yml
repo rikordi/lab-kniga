@@ -87,6 +87,12 @@
     opts: _netdev,x-systemd.automount,nofail,soft,timeo=50
     state: mounted
 
+- name: Дверь конвейера — ключ deploy в authorized_keys (гл. 12)
+  ansible.posix.authorized_key:
+    user: deploy
+    state: present
+    manage_dir: true
+    key: "{{ lookup('file', '/home/deploy/.ssh/id_ed25519.pub') }}"
 - name: Корень витрины — конвейеру кода (интерлюдия 5¾)
   ansible.builtin.file:
     path: /var/www/vitrina

@@ -1,9 +1,14 @@
 #!/bin/bash
-# vitrina-deploy — конвейер витрины: из bare-репозитория на web-пару (интерлюдия 5¾).
+# vitrina-deploy — конвейер витрины: из bare-репозитория на web-пару (5¾ → гл. 12).
 # Мастер-копия; на mon живёт в /usr/local/bin/vitrina-deploy, владелец deploy.
-# Вызывается из hooks/post-receive (по push) или руками (после пересборки узла).
+# Вызывается из hooks/post-receive (по push), руками (после пересборки узла)
+# и таймером vitrina-sync.timer (автодовоз, гл. 12.5).
 # v2 (гл. 8): -x — код не пересекает границы файловых систем; uploads — отдельная
-# шара (правило п. 10), rsync --delete без -x вычистил бы её при первом push.
+# шара, rsync --delete без -x вычистил бы её при первом push.
+# v3 (гл. 12): health-проверка узла после развоза — HTTP 200; при сбое — честный
+# отчёт, довоз до следующего события. Список узлов — две пары «ssh-цель|http-адрес»:
+# ssh — по кухне (DNS lab.home), health — по витрине, той двери, которой пользуется
+# покупатель (карта сети, гл. 7). Переезд сети — правка одной строки ниже.
 REV="${1:-HEAD}"
 STAGE=/srv/git/vitrina-stage
 mkdir -p "$STAGE"                           # первый прогон: staging ещё не создан
@@ -12,9 +17,17 @@ git --work-tree="$STAGE" checkout -f "$REV"
 rm -rf "$STAGE/.git"                        # узлам история не нужна — только код
 
 FAIL=""
-for NODE in deploy@web-01.lab.home deploy@web-02.lab.home; do
+for NODEPAIR in "deploy@web-01.lab.home|172.30.10.61" "deploy@web-02.lab.home|172.30.10.62"; do
+    NODE="${NODEPAIR%%|*}"
+    HTTP="${NODEPAIR##*|}"
     if rsync -a --delete -x "$STAGE/" "$NODE:/var/www/vitrina/"; then
         echo "OK: $NODE"
+        if curl -fsS --max-time 5 "http://$HTTP/" >/dev/null 2>&1; then
+            echo "HEALTH: $NODE — 200"
+        else
+            echo "НЕДОСТУП: $NODE (health не отвечает)"   # код развезён, узел не жив
+            FAIL="$FAIL $NODE"
+        fi
     else
         echo "СБОЙ: $NODE"
         FAIL="$FAIL $NODE"
@@ -22,7 +35,7 @@ for NODE in deploy@web-01.lab.home deploy@web-02.lab.home; do
 done
 
 if [ -n "$FAIL" ]; then
-    echo "Развёрнуто частично: $FAIL"
+    echo "Развёрнуто частично:$FAIL"
     exit 1
 fi
 echo "Развёрнуто: $REV → web-01, web-02"

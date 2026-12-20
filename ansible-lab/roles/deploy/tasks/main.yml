@@ -1,5 +1,71 @@
 ---
-# Роль-заготовка: ждёт свою главу (гл. 6–13). Порт-декларация — в defaults/main.yml.
-- name: Заготовка роли deploy
-  ansible.builtin.debug:
-    msg: "Роль deploy — заготовка, наполнение в своей главе"
+# Роль deploy (гл. 12): лента витрины как код. Живёт на mon (edge.yml).
+# Bootstrap-оговорка правила п. 14: в интерлюдии 5¾ bare, ключ и authorized_keys
+# собирались руками — роль их декларирует; повторный раскат изменений не вносит.
+- name: Пакеты конвейера
+  ansible.builtin.apt:
+    name:
+      - git
+      - rsync
+      - curl
+    state: present
+
+- name: Склад кода — каталог /srv/git
+  ansible.builtin.file:
+    path: /srv/git
+    state: directory
+    owner: deploy
+    group: deploy
+    mode: "0755"
+
+- name: Bare-репозиторий витрины (один раз — creates)
+  ansible.builtin.command:  # noqa: command-instead-of-module — модуля "git init --bare" в ansible нет
+    cmd: git init --bare /srv/git/vitrina.git
+    creates: /srv/git/vitrina.git/HEAD
+  become: true
+  become_user: deploy
+
+- name: Скрипт конвейера — из files/ (мастер-копия)
+  ansible.builtin.copy:
+    src: vitrina-deploy
+    dest: /usr/local/bin/vitrina-deploy
+    owner: deploy
+    group: deploy
+    mode: "0755"
+  notify: Проверить конвейер
+
+- name: Hook post-receive — событие push
+  ansible.builtin.template:
+    src: post-receive.j2
+    dest: /srv/git/vitrina.git/hooks/post-receive
+    owner: deploy
+    group: deploy
+    mode: "0755"
+
+- name: Ключ конвейера ed25519 (idempotent — живёт до ручного уничтожения)
+  community.crypto.openssh_keypair:
+    path: /home/deploy/.ssh/id_ed25519
+    type: ed25519
+    owner: deploy
+    group: deploy
+    mode: "0600"
+  become: true
+  become_user: deploy
+
+- name: Юнит автодовоза — прогон конвейера по событию
+  ansible.builtin.template:
+    src: vitrina-sync.service.j2
+    dest: /etc/systemd/system/vitrina-sync.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Перезачитать systemd
+
+- name: Таймер автодовоза — раз в 10 минут и после загрузки
+  ansible.builtin.template:
+    src: vitrina-sync.timer.j2
+    dest: /etc/systemd/system/vitrina-sync.timer
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Включить таймер автодовоза

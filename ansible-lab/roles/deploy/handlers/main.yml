@@ -1,1 +1,15 @@
 ---
+- name: Проверить конвейер
+  ansible.builtin.command: bash -n /usr/local/bin/vitrina-deploy
+  changed_when: false
+
+- name: Перезачитать systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+
+- name: Включить таймер автодовоза
+  ansible.builtin.systemd_service:
+    name: vitrina-sync.timer
+    state: started
+    enabled: true
+    daemon_reload: true
