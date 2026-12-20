@@ -1,3 +1,17 @@
 ---
-fs_tune_profile: base
-fs_tune_noatime_paths: []   # точки fstab для noatime — гл. 11 включит по замерам
+# Гл. 11: пороги кэша записи — прошивка №2, декларация в файле (как у net-tune, гл. 10).
+# Значения равны дефолтам ядра 6.12: фиксируем текстом, чтобы перестали быть предположением.
+# Менять — только по замеру (мудрость №13; учение №9 — прогон методики).
+fs_tune_sysctl:
+  vm.dirty_background_ratio: "10"   # фоновая проливка грязных страниц (гл. 11.4)
+  vm.dirty_ratio: "20"              # порог блокирующей проливки (гл. 11.4)
+fs_tune_conf_file: /etc/sysctl.d/85-fs-tune.conf
+
+# Лимиты файлов www-data (гл. 11.5): стартовые, сверить первым замером
+fs_tune_nofile_user: www-data
+fs_tune_nofile_soft: "16384"
+fs_tune_nofile_hard: "32768"
+fs_tune_limits_file: /etc/security/limits.d/90-lab-nofile.conf
+
+# noatime — по замеру: список точек fstab; пусто = ничего не править (гл. 11.3)
+fs_tune_noatime_paths: []

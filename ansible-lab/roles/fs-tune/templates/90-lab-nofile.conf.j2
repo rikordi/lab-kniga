@@ -1,0 +1,6 @@
+{{ ansible_managed }}
+# Роль fs-tune (гл. 11): nofile для учётки приложения — для процессов, входящих через PAM.
+# Сервисы systemd этот файл НЕ читают — их лимит живёт в drop-in юнита (гл. 11.5):
+# app — php8.4-fpm, mariadb — mariadb.
+{{ fs_tune_nofile_user }} soft nofile {{ fs_tune_nofile_soft }}
+{{ fs_tune_nofile_user }} hard nofile {{ fs_tune_nofile_hard }}

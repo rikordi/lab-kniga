@@ -1,0 +1,6 @@
+{{ ansible_managed }}
+# Роль fs-tune (гл. 11): пороги кэша записи — прошивка №2.
+# Правится только ролью; ручные правки переживут до следующего прогона плейбука.
+{% for item in fs_tune_sysctl | dict2items %}
+{{ item.key }} = {{ item.value }}
+{% endfor %}

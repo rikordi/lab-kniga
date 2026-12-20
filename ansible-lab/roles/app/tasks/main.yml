@@ -17,6 +17,29 @@
     mode: "0640"         # секрет Redis внутри — было 0644 (гл. 5)
   notify: Перезагрузить php-fpm
 
+- name: Учётка приложения — UID/GID закреплены декларативно (гл. 11.6)
+  ansible.builtin.user:
+    name: www-data
+    uid: 33
+    group: www-data
+    shell: /usr/sbin/nologin
+    create_home: false
+    system: true
+    state: present
+
+- name: Drop-in лимита файлов php-fpm — systemd сервис limits.conf не читает (гл. 11.5)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/php8.4-fpm.service.d/10-limits.conf
+    content: |
+      [Service]
+      LimitNOFILE=16384
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Перечитать systemd
+    - Перезагрузить php-fpm
+
 - name: Каталог состояния приложения
   ansible.builtin.file:
     path: "{{ app_state_dir }}"

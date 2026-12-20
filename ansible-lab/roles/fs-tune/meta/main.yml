@@ -2,7 +2,7 @@
 galaxy_info:
   role_name: fs_tune
   author: Rikordi
-  description: "планищик I/O для virtio, noatime — по методике «замер→правка→замер→откат»"
+  description: "планировщик I/O для virtio, кэш записи, лимиты файлов, noatime — по методике «замер→правка→замер→откат»"
   license: MIT
   min_ansible_version: "2.16"
   platforms:

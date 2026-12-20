@@ -7,6 +7,16 @@
       - lsyncd               # догоняет реплику по inotify (2.2.3 в Trixie)
     state: present
 
+- name: Учётка шары — UID/GID закреплены декларативно (гл. 11.6)
+  ansible.builtin.user:
+    name: www-data
+    uid: 33
+    group: www-data
+    shell: /usr/sbin/nologin
+    create_home: false
+    system: true
+    state: present
+
 - name: Каталог состояния — вне каталога кода
   ansible.builtin.file:
     path: "{{ nfs_dir }}"
