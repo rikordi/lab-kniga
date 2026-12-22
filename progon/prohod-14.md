@@ -61,7 +61,50 @@
    — теперь, когда главы 0–14 написаны, привязки можно зафиксировать — отдельное
    слово или вёрстка.
 
-## Прогон
+## Генеральный прогон 22.12 (12:18) — гл. 14 v1.0 → v1.1
+
+Слово Rikordi 22.12 (12:18). Гит принят: пуш v11.27, 0 расхождений.
+
+1. **14.2, история 1 (лаг шары)** — «к гл. 9 метрика отставания легла на
+   Zabbix» читалось как «отставания шары»; на Zabbix легла метрика отставания
+   реплики (`vitrina.repl.lag`, гл. 9.4) — уточнено; лаг шары остался делом
+   глаз и кандидатом реестра 14.6.
+2. **14.5** — «Обещание гл. 5.8 выполним здесь, не в лабе» → «выполнено
+   здесь — вне лабы» (финал не обещает, а отчитывается).
+3. **14.8, проверка 3** — в перечень плейбуков добавлен `gate.yml`
+   (сквозной — net-tune, fs-tune, common, гл. 4); формулировка «Слой G:»
+   заменена на «Плейбуки:».
+
+Сверки, подтверждённые прогоном: свод учений 14.1 ↔ мастер-раздел 11 —
+сходится; таблица слоёв 14.7 ↔ плейбуки (edge: docker/dns/pki/zabbix/deploy/
+backup/common; data: mariadb/vip/redis/nfs/zabbix/backup/common; web:
+web/app/zabbix/common; lb: vip/lb/zabbix/common; gate: net-tune/fs-tune/
+common) — сходится; «финальный чек-лист — раздел 10 плана» — на месте;
+«потеря менее секунды» — согласована с 13.1 («витрина молчит меньше секунды»).
+
+**Прогон ролей (22.12) — сводная сверка ролей с главами** (по строкам и
+шаблонам; всё сходится):
+
+| Роль | Глава | Проверено |
+| --- | --- | --- |
+| backup | 13 | каталог 0750, дамп 04:00 (--single-transaction --all-databases), sha256, ротация mtime+7, pull 05:00 (rsync --delete под deploy), UserParameter vitrina.backup.age, authorized_key, плейбуки data/edge |
+| deploy | 12 | bare /srv/git/vitrina.git (creates), скрипт files/vitrina-deploy (STAGE=/srv/git/vitrina-stage), таймер OnBootSec 2min / 10min, openssh_keypair, пакеты git/rsync/curl |
+| net-tune | 10 | 90-net-tune.conf, somaxconn 1024, rmem/wmem_max 16777216, миграция из sysctl.conf |
+| fs-tune | 11 | 85-fs-tune.conf (dirty 10/20), udev mq-deadline vd[ab], limits 16384/32768, noatime-список |
+| app | 5/6/8/12 | php8.4 (+opcache, redis), пин revalidate_freq=2, authorized_key, сессии через VIP, монтирование шары |
+| mariadb | 6 | GTID current_pos, репликация по db_role, unix_socket |
+| vip | 6/7 | keepalived unicast + health-check, VIP .20/.50 из инвентаря |
+| lb | 7 | HAProxy, balance roundrobin, бекенды из инвентаря |
+| redis | 8 | 8.0.2 из репо Debian 13, master/replica по db_role, пароль из vault |
+| nfs | 8/11 | NFSv4-only, /srv/vitrina, rsyncd+lsyncd, www-data 33 |
+| dns | 9 | dnsmasq, зона lab.home, сплит из инвентаря |
+| zabbix | 9 | 8.0 LTS, UserParameters vitrina.repl.lag / vitrina.redis.ping, redis-ping из vault |
+| docker | 3/Р-2 | docker.io 26.1 + docker-cli, группа без sudo, daemon.json |
+| common | 4 | стол `inet filter`, destroy, учётки декларативно, правила из переменных |
+
+Правок в роли не потребовалось.
+
+## Прогон (сборка v11.27)
 
 - Coined — чисто (kniga/ + ansible-lab/).
 - Линты — см. итог сборки v11.27.

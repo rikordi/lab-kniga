@@ -1,15 +1,15 @@
-# Карта архива — 20.12
+# Карта архива — 22.12
 
-> Пара истины: **master_kontekst v47 ↔ kniga_struktura v31**. Прежние пары v46/v30, v45/v29, v44/v28, v43/v27, v42/v26, v41/v25, v40/v24, v39/v23, v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
+> Пара истины: **master_kontekst v48 ↔ kniga_struktura v32**. Прежние пары v47/v31, v46/v30, v45/v29, v44/v28, v43/v27, v42/v26, v41/v25, v40/v24, v39/v23, v38/v22, v37/v21, v36/v20, v35/v19, v34/v18, v33/v17, v31/v15, v30/v15, v29/v14, v28/v13 и v26/v11 — в `archive/`.
 
 | Раздел | Файлы | Примечание |
 |---|---|---|
 | kniga/ | пролог (`prolog.md`, v2.3), toc, главы 0–14 (гл. 9 — `09-chapter-monitoring.md`; 8¾ — `08.75-chapter-kvm.md`; гл. 10 — `10-chapter-network.md`; гл. 11 — `11-chapter-storage.md`; гл. 12 — `12-chapter-cicd.md`; гл. 13 — `13-chapter-backup.md`; гл. 14 — `14-chapter-final.md`), интерлюдия 5¾, мудрости | позывной Rikordi везде; шапки чисты |
-| docs/ | master v47, struktura v31, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
+| docs/ | master v48, struktura v32, karta-arkhiva, stand_build_plan (без версионности в имени — Rikordi 19.12) | истина; карта архива и план стенда живут здесь (слово Rikordi 19.12) и версионируются; план — без версионности в имени (Rikordi 19.12, ~22:00), правится на месте по слову 21:18 |
 | progon/ | prohod-0-1 … prohod-9, prohod-875, prohod-rasshirenie-1, prohod-10 … prohod-14 (15 листов) | слово Rikordi 19.12: листы прохода переехали из spravki/ |
 | spravki/ | cheklist-klon-boot.md, git-osnovy.md, ansible-osnovy.md, kvm-instrukciya.md, kvm-glava-predlozhenie.md, kubernetes-instrukciya.md, replikaciya-async-semisync.md, spravka-linux.md и др. | версия чек-листа снята; kvm-пара — ответвление Rikordi; kvm-instrukciya — редакция v7 (20.12); spravka-linux — новая справка Rikordi (20.12); rol-refaktoring-3/4.md и stil-prohoda.md списаны (19.12, ~22:30) |
 | ansible-lab/ | инвентарь, плейбуки, 18 ролей | боевые 15: common, web, app, mariadb, vip, lb, redis, nfs, docker, dns, zabbix, deploy (гл. 12), backup (гл. 13) + сквозные net-tune (гл. 10), fs-tune (гл. 11); заготовки: pki, wordpress |
-| archive/ | master v46, struktura v30, master v45, struktura v29, master v44, struktura v28, master v43, struktura v27, master v42, struktura v26, master v41, struktura v25, master v40, struktura v24, master v39, struktura v23, master v38, struktura v22, master v37, struktura v21, master v36, struktura v20, master v35, struktura v19, master v34, struktura v18, master v33, struktura v17, master v32, struktura v16, master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v41/v25 сменена словом Rikordi 20.12 (20:52 — сборка v11.22); пара v40/v24 сменена словом Rikordi 19.12 (23:01 — сборка v11.21); пара v39/v23 сменена словом Rikordi 19.12 (22:41 — сборка v11.20); пара v38/v22 сменена словом Rikordi 19.12 (22:31 — сборка v11.19); пара v37/v21 сменена словом Rikordi 19.12 (22:11 — сборка v11.18); пара v36/v20 сменена словом Rikordi 19.12 (21:37 — сборка v11.17); пара v35/v19 сменена словом Rikordi 19.12 (21:18 — сборка v11.16); пара v34/v18 сменена словом Rikordi 19.12 (20:53 — сборка v11.15); пара v33/v17 сменена вердиктом Rikordi 19.12 (20:22 — сборка v11.14); v32/v16 — истина набора v11.12, переехала при сборке v11.14; пара v31/v15 сменена 19.12 (сборка v11.12); v26/v11 восстановлены по решению Rikordi; точка отсчёта 17.12 |
+| archive/ | master v47, struktura v31, master v46, struktura v30, master v45, struktura v29, master v44, struktura v28, master v43, struktura v27, master v42, struktura v26, master v41, struktura v25, master v40, struktura v24, master v39, struktura v23, master v38, struktura v22, master v37, struktura v21, master v36, struktura v20, master v35, struktura v19, master v34, struktura v18, master v33, struktura v17, master v32, struktura v16, master v31, struktura v15, master v30, master v29, struktura v14, master v28, struktura v13, master v26, struktura v11, cheklist-klon-boot-v5.md | пара v41/v25 сменена словом Rikordi 20.12 (20:52 — сборка v11.22); пара v40/v24 сменена словом Rikordi 19.12 (23:01 — сборка v11.21); пара v39/v23 сменена словом Rikordi 19.12 (22:41 — сборка v11.20); пара v38/v22 сменена словом Rikordi 19.12 (22:31 — сборка v11.19); пара v37/v21 сменена словом Rikordi 19.12 (22:11 — сборка v11.18); пара v36/v20 сменена словом Rikordi 19.12 (21:37 — сборка v11.17); пара v35/v19 сменена словом Rikordi 19.12 (21:18 — сборка v11.16); пара v34/v18 сменена словом Rikordi 19.12 (20:53 — сборка v11.15); пара v33/v17 сменена вердиктом Rikordi 19.12 (20:22 — сборка v11.14); v32/v16 — истина набора v11.12, переехала при сборке v11.14; пара v31/v15 сменена 19.12 (сборка v11.12); v26/v11 восстановлены по решению Rikordi; точка отсчёта 17.12 |
 
 ## Пометки
 
@@ -47,6 +47,13 @@
   итоговый разбор» написана v1.0 — свод учений 1–11, истории с числами, первые дела
   в бою, Битрикс (14.5), реестр «за бортом» (14.6); **книга написана (0–14)**;
   пара v46/v30 — в archive/. Очередь: вердикты (учение №11, порог бэкапа), редактура.
+- Сборка v11.28 (слово Rikordi 22.12, 12:18): «генеральный прогон 13 и 14 глав
+  и прогон ролей»; гит принят (пуш v11.27, 0 расхождений); гл. 13 → v1.1 (3 правки:
+  gunzip-команда, «в дампе», лишнее «против»), гл. 14 → v1.1 (3 правки: метрика
+  отставания реплики — 9.4, «выполнено» в 14.5, +gate.yml в 14.8); снят дефект
+  сборки v11.27 — шапка master осталась v46/v30 при файле v47 (найдена прогоном);
+  прогон ролей — сверка 14 боевых ролей с главами, правок не потребовалось;
+  toc — название гл. 13 приведено к структуре; пара v47/v31 — в archive/.
 - Расхождения kvm-справки v7 с 8¾ (заметка v11.27): путь cloud-образа
   (`images/cloud/trixie/latest/` против `images/latest/trixie/latest/`), SHA512 против
   SHA256 для cloud-образа, пул kvm → /srv/kvm против default — глава 8¾ не правится
